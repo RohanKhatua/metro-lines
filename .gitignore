@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw Overpass responses (scripts/fetch-city.ts)
+.cache
+.wrangler

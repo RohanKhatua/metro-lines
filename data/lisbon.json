@@ -1,0 +1,406 @@
+{
+ "id": "lisbon",
+ "city": "Lisbon",
+ "network": "Metropolitano de Lisboa",
+ "osmBase": "2026-12-04T21:10:20Z",
+ "lines": [
+  {
+   "id": "amarela",
+   "name": "Linha Amarela",
+   "ref": "Amarela",
+   "colour": "#f4bc18",
+   "paths": [
+    [
+     "rato",
+     "marques-de-pombal",
+     "picoas",
+     "saldanha",
+     "campo-pequeno",
+     "entrecampos",
+     "cidade-universitaria",
+     "campo-grande",
+     "quinta-das-conchas",
+     "lumiar",
+     "ameixoeira",
+     "senhor-roubado",
+     "odivelas"
+    ]
+   ]
+  },
+  {
+   "id": "azul",
+   "name": "Linha Azul",
+   "ref": "Azul",
+   "colour": "#4e84c4",
+   "paths": [
+    [
+     "santa-apolonia",
+     "terreiro-do-paco",
+     "baixa-chiado",
+     "restauradores",
+     "avenida",
+     "marques-de-pombal",
+     "parque",
+     "sao-sebastiao",
+     "praca-de-espanha",
+     "jardim-zoologico",
+     "laranjeiras",
+     "alto-dos-moinhos",
+     "colegio-militar-luz",
+     "carnide",
+     "pontinha",
+     "alfornelos",
+     "amadora-este",
+     "reboleira"
+    ]
+   ]
+  },
+  {
+   "id": "verde",
+   "name": "Linha Verde",
+   "ref": "Verde",
+   "colour": "#00aaa6",
+   "paths": [
+    [
+     "cais-do-sodre",
+     "baixa-chiado",
+     "rossio",
+     "martim-moniz",
+     "intendente",
+     "anjos",
+     "arroios",
+     "alameda",
+     "areeiro",
+     "roma",
+     "alvalade",
+     "campo-grande",
+     "telheiras"
+    ]
+   ]
+  },
+  {
+   "id": "vermelha",
+   "name": "Linha Vermelha",
+   "ref": "Vermelha",
+   "colour": "#df096f",
+   "paths": [
+    [
+     "sao-sebastiao",
+     "saldanha",
+     "alameda",
+     "olaias",
+     "bela-vista",
+     "chelas",
+     "olivais",
+     "cabo-ruivo",
+     "oriente",
+     "moscavide",
+     "encarnacao",
+     "aeroporto"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "aeroporto",
+   "name": "Aeroporto",
+   "lat": 38.76843,
+   "lon": -9.12828
+  },
+  {
+   "id": "alameda",
+   "name": "Alameda",
+   "lat": 38.73698,
+   "lon": -9.13315
+  },
+  {
+   "id": "alfornelos",
+   "name": "Alfornelos",
+   "lat": 38.76036,
+   "lon": -9.20455
+  },
+  {
+   "id": "alto-dos-moinhos",
+   "name": "Alto dos Moínhos",
+   "lat": 38.7499,
+   "lon": -9.17979
+  },
+  {
+   "id": "alvalade",
+   "name": "Alvalade",
+   "lat": 38.75311,
+   "lon": -9.14401
+  },
+  {
+   "id": "amadora-este",
+   "name": "Amadora Este",
+   "lat": 38.75842,
+   "lon": -9.21833
+  },
+  {
+   "id": "ameixoeira",
+   "name": "Ameixoeira",
+   "lat": 38.77932,
+   "lon": -9.15965
+  },
+  {
+   "id": "anjos",
+   "name": "Anjos",
+   "lat": 38.72697,
+   "lon": -9.13486
+  },
+  {
+   "id": "areeiro",
+   "name": "Areeiro",
+   "lat": 38.74233,
+   "lon": -9.13349
+  },
+  {
+   "id": "arroios",
+   "name": "Arroios",
+   "lat": 38.7327,
+   "lon": -9.1343
+  },
+  {
+   "id": "avenida",
+   "name": "Avenida",
+   "lat": 38.71902,
+   "lon": -9.14481
+  },
+  {
+   "id": "baixa-chiado",
+   "name": "Baixa-Chiado",
+   "lat": 38.71041,
+   "lon": -9.14016
+  },
+  {
+   "id": "bela-vista",
+   "name": "Bela Vista",
+   "lat": 38.74754,
+   "lon": -9.11766
+  },
+  {
+   "id": "cabo-ruivo",
+   "name": "Cabo Ruivo",
+   "lat": 38.76296,
+   "lon": -9.10406
+  },
+  {
+   "id": "cais-do-sodre",
+   "name": "Cais do Sodré",
+   "lat": 38.70612,
+   "lon": -9.14683
+  },
+  {
+   "id": "campo-grande",
+   "name": "Campo Grande",
+   "lat": 38.76018,
+   "lon": -9.15787
+  },
+  {
+   "id": "campo-pequeno",
+   "name": "Campo Pequeno",
+   "lat": 38.74111,
+   "lon": -9.14678
+  },
+  {
+   "id": "carnide",
+   "name": "Carnide",
+   "lat": 38.75923,
+   "lon": -9.19271
+  },
+  {
+   "id": "chelas",
+   "name": "Chelas",
+   "lat": 38.75482,
+   "lon": -9.11387
+  },
+  {
+   "id": "cidade-universitaria",
+   "name": "Cidade Universitária",
+   "lat": 38.7515,
+   "lon": -9.1591
+  },
+  {
+   "id": "colegio-militar-luz",
+   "name": "Colégio Militar/Luz",
+   "lat": 38.7534,
+   "lon": -9.18927
+  },
+  {
+   "id": "encarnacao",
+   "name": "Encarnação",
+   "lat": 38.77509,
+   "lon": -9.11552
+  },
+  {
+   "id": "entrecampos",
+   "name": "Entrecampos",
+   "lat": 38.74703,
+   "lon": -9.14818
+  },
+  {
+   "id": "intendente",
+   "name": "Intendente",
+   "lat": 38.72317,
+   "lon": -9.13524
+  },
+  {
+   "id": "jardim-zoologico",
+   "name": "Jardim Zoológico",
+   "lat": 38.74209,
+   "lon": -9.16891
+  },
+  {
+   "id": "laranjeiras",
+   "name": "Laranjeiras",
+   "lat": 38.74825,
+   "lon": -9.17304
+  },
+  {
+   "id": "lumiar",
+   "name": "Lumiar",
+   "lat": 38.7734,
+   "lon": -9.15935
+  },
+  {
+   "id": "marques-de-pombal",
+   "name": "Marquês de Pombal",
+   "lat": 38.72444,
+   "lon": -9.14972
+  },
+  {
+   "id": "martim-moniz",
+   "name": "Martim Moniz",
+   "lat": 38.71761,
+   "lon": -9.13578
+  },
+  {
+   "id": "moscavide",
+   "name": "Moscavide",
+   "lat": 38.77491,
+   "lon": -9.103
+  },
+  {
+   "id": "odivelas",
+   "name": "Odivelas",
+   "lat": 38.79327,
+   "lon": -9.17298
+  },
+  {
+   "id": "olaias",
+   "name": "Olaias",
+   "lat": 38.73947,
+   "lon": -9.12395
+  },
+  {
+   "id": "olivais",
+   "name": "Olivais",
+   "lat": 38.7606,
+   "lon": -9.112
+  },
+  {
+   "id": "oriente",
+   "name": "Oriente",
+   "lat": 38.76786,
+   "lon": -9.09972
+  },
+  {
+   "id": "parque",
+   "name": "Parque",
+   "lat": 38.72873,
+   "lon": -9.15016
+  },
+  {
+   "id": "picoas",
+   "name": "Picoas",
+   "lat": 38.73035,
+   "lon": -9.14693
+  },
+  {
+   "id": "pontinha",
+   "name": "Pontinha",
+   "lat": 38.76225,
+   "lon": -9.19686
+  },
+  {
+   "id": "praca-de-espanha",
+   "name": "Praça de Espanha",
+   "lat": 38.73768,
+   "lon": -9.15925
+  },
+  {
+   "id": "quinta-das-conchas",
+   "name": "Quinta das Conchas",
+   "lat": 38.76732,
+   "lon": -9.15554
+  },
+  {
+   "id": "rato",
+   "name": "Rato",
+   "lat": 38.7201,
+   "lon": -9.15484
+  },
+  {
+   "id": "reboleira",
+   "name": "Reboleira",
+   "lat": 38.7522,
+   "lon": -9.22412
+  },
+  {
+   "id": "restauradores",
+   "name": "Restauradores",
+   "lat": 38.716,
+   "lon": -9.1423
+  },
+  {
+   "id": "roma",
+   "name": "Roma",
+   "lat": 38.74799,
+   "lon": -9.14122
+  },
+  {
+   "id": "rossio",
+   "name": "Rossio",
+   "lat": 38.71402,
+   "lon": -9.13791
+  },
+  {
+   "id": "saldanha",
+   "name": "Saldanha",
+   "lat": 38.73501,
+   "lon": -9.1448
+  },
+  {
+   "id": "santa-apolonia",
+   "name": "Santa Apolónia",
+   "lat": 38.71369,
+   "lon": -9.12246
+  },
+  {
+   "id": "sao-sebastiao",
+   "name": "São Sebastião",
+   "lat": 38.73417,
+   "lon": -9.1534
+  },
+  {
+   "id": "senhor-roubado",
+   "name": "Senhor Roubado",
+   "lat": 38.78563,
+   "lon": -9.17182
+  },
+  {
+   "id": "telheiras",
+   "name": "Telheiras",
+   "lat": 38.75996,
+   "lon": -9.16642
+  },
+  {
+   "id": "terreiro-do-paco",
+   "name": "Terreiro do Paço",
+   "lat": 38.70703,
+   "lon": -9.13438
+  }
+ ]
+}

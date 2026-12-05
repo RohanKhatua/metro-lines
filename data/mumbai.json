@@ -1,0 +1,612 @@
+{
+ "id": "mumbai",
+ "city": "Mumbai",
+ "network": "Mumbai Metro",
+ "osmBase": "2026-12-04T21:08:20Z",
+ "lines": [
+  {
+   "id": "1",
+   "name": "Line 1",
+   "ref": "1",
+   "colour": "#0065bd",
+   "paths": [
+    [
+     "versova",
+     "d-n-nagar",
+     "azad-nagar",
+     "andheri",
+     "western-express-highway",
+     "chakala-j-b-nagar",
+     "airport-road",
+     "marol-naka",
+     "saki-naka",
+     "asalpha",
+     "jagruti-nagar",
+     "ghatkopar"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Line 2",
+   "ref": "2",
+   "colour": "#f2c500",
+   "paths": [
+    [
+     "andheri-west",
+     "lower-oshiwara",
+     "oshiwara",
+     "goregaon-west",
+     "bangur-nagar",
+     "lower-malad",
+     "malad-west",
+     "valnai",
+     "dahanukarwadi-kandivali",
+     "kandivali-west",
+     "shimpoli",
+     "don-bosco-borivali-west",
+     "eksar",
+     "i-c-colony",
+     "rushi-sankul",
+     "anand-nagar-dahisar",
+     "dahisar-east"
+    ]
+   ]
+  },
+  {
+   "id": "2b",
+   "name": "Line 2B",
+   "ref": "2B",
+   "colour": "#f2c500",
+   "paths": [
+    [
+     "mandale",
+     "mankhurd",
+     "deonar",
+     "shivaji-chowk-chembur",
+     "diamond-garden",
+     "chembur"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Line 3",
+   "ref": "3",
+   "colour": "#00a8b5",
+   "paths": [
+    [
+     "aarey-colony",
+     "seepz",
+     "midc",
+     "marol-naka",
+     "csmia-international-t2",
+     "sahar-road",
+     "csmia-domestic",
+     "santacruz",
+     "bandra-colony",
+     "bandra-kurla-complex",
+     "dharavi",
+     "shitala-devi-mandir",
+     "dadar",
+     "siddhivinayak-temple",
+     "worli",
+     "acharya-atre-chowk",
+     "science-museum",
+     "mahalaxmi",
+     "jagannath-shankar-sheth",
+     "grant-road",
+     "girgaon",
+     "kalbadevi",
+     "chhatrapati-shivaji-maharaj-terminus",
+     "hutatma-chowk",
+     "churchgate",
+     "vidhan-bhavan",
+     "cuffe-parade"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Line 7",
+   "ref": "7",
+   "colour": "#e32017",
+   "paths": [
+    [
+     "gundavali",
+     "mogra",
+     "jogeshwari-east",
+     "goregaon-east",
+     "aarey-road-junction",
+     "dindoshi",
+     "kurar-village",
+     "bandongri",
+     "mahindra-mahindra",
+     "magathane",
+     "devipada",
+     "rashtriya-udyan",
+     "ovaripada",
+     "dahisar-east"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "name": "Line 9",
+   "ref": "9",
+   "colour": "#e32017",
+   "paths": [
+    [
+     "kashigaon",
+     "miragaon",
+     "pandurang-wadi",
+     "dahisar-east"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "aarey-colony",
+   "name": "Aarey Colony",
+   "lat": 19.13106,
+   "lon": 72.8842
+  },
+  {
+   "id": "aarey-road-junction",
+   "name": "Aarey Road Junction",
+   "lat": 19.16954,
+   "lon": 72.85881
+  },
+  {
+   "id": "acharya-atre-chowk",
+   "name": "Acharya Atre Chowk",
+   "lat": 18.99782,
+   "lon": 72.81772
+  },
+  {
+   "id": "airport-road",
+   "name": "Airport Road",
+   "lat": 19.11012,
+   "lon": 72.87416
+  },
+  {
+   "id": "anand-nagar-dahisar",
+   "name": "Anand Nagar (Dahisar)",
+   "lat": 19.25727,
+   "lon": 72.866
+  },
+  {
+   "id": "andheri",
+   "name": "Andheri",
+   "lat": 19.12048,
+   "lon": 72.84876
+  },
+  {
+   "id": "andheri-west",
+   "name": "Andheri (West)",
+   "lat": 19.12918,
+   "lon": 72.83145
+  },
+  {
+   "id": "asalpha",
+   "name": "Asalpha",
+   "lat": 19.09642,
+   "lon": 72.89487
+  },
+  {
+   "id": "azad-nagar",
+   "name": "Azad Nagar",
+   "lat": 19.12691,
+   "lon": 72.83764
+  },
+  {
+   "id": "bandongri",
+   "name": "Bandongri",
+   "lat": 19.19832,
+   "lon": 72.86062
+  },
+  {
+   "id": "bandra-colony",
+   "name": "Bandra Colony",
+   "lat": 19.06981,
+   "lon": 72.84943
+  },
+  {
+   "id": "bandra-kurla-complex",
+   "name": "Bandra Kurla Complex",
+   "lat": 19.06066,
+   "lon": 72.85464
+  },
+  {
+   "id": "bangur-nagar",
+   "name": "Bangur Nagar",
+   "lat": 19.16231,
+   "lon": 72.83486
+  },
+  {
+   "id": "chakala-j-b-nagar",
+   "name": "Chakala - J.B. Nagar",
+   "lat": 19.11205,
+   "lon": 72.86762
+  },
+  {
+   "id": "chembur",
+   "name": "Chembur",
+   "lat": 19.05414,
+   "lon": 72.89282
+  },
+  {
+   "id": "chhatrapati-shivaji-maharaj-terminus",
+   "name": "Chhatrapati Shivaji Maharaj Terminus",
+   "lat": 18.94083,
+   "lon": 72.83187
+  },
+  {
+   "id": "churchgate",
+   "name": "Churchgate",
+   "lat": 18.93148,
+   "lon": 72.82695
+  },
+  {
+   "id": "csmia-domestic",
+   "name": "CSMIA Domestic",
+   "lat": 19.09393,
+   "lon": 72.85357
+  },
+  {
+   "id": "csmia-international-t2",
+   "name": "CSMIA International T2",
+   "lat": 19.1023,
+   "lon": 72.87446
+  },
+  {
+   "id": "cuffe-parade",
+   "name": "Cuffe Parade",
+   "lat": 18.91356,
+   "lon": 72.82072
+  },
+  {
+   "id": "d-n-nagar",
+   "name": "D. N. Nagar",
+   "lat": 19.12829,
+   "lon": 72.83019
+  },
+  {
+   "id": "dadar",
+   "name": "Dadar",
+   "lat": 19.0236,
+   "lon": 72.83922
+  },
+  {
+   "id": "dahanukarwadi-kandivali",
+   "name": "Dahanukarwadi (Kandivali)",
+   "lat": 19.20621,
+   "lon": 72.8348
+  },
+  {
+   "id": "dahisar-east",
+   "name": "Dahisar (East)",
+   "lat": 19.25105,
+   "lon": 72.86712
+  },
+  {
+   "id": "deonar",
+   "name": "Deonar",
+   "lat": 19.04483,
+   "lon": 72.91752
+  },
+  {
+   "id": "devipada",
+   "name": "Devipada",
+   "lat": 19.22434,
+   "lon": 72.86421
+  },
+  {
+   "id": "dharavi",
+   "name": "Dharavi",
+   "lat": 19.04626,
+   "lon": 72.84974
+  },
+  {
+   "id": "diamond-garden",
+   "name": "Diamond Garden",
+   "lat": 19.05174,
+   "lon": 72.90181
+  },
+  {
+   "id": "dindoshi",
+   "name": "Dindoshi",
+   "lat": 19.17976,
+   "lon": 72.8583
+  },
+  {
+   "id": "don-bosco-borivali-west",
+   "name": "Don Bosco (Borivali West)",
+   "lat": 19.23139,
+   "lon": 72.84086
+  },
+  {
+   "id": "eksar",
+   "name": "Eksar",
+   "lat": 19.24042,
+   "lon": 72.8435
+  },
+  {
+   "id": "ghatkopar",
+   "name": "Ghatkopar",
+   "lat": 19.08628,
+   "lon": 72.90805
+  },
+  {
+   "id": "girgaon",
+   "name": "Girgaon",
+   "lat": 18.95209,
+   "lon": 72.82221
+  },
+  {
+   "id": "goregaon-east",
+   "name": "Goregaon (East)",
+   "lat": 19.15242,
+   "lon": 72.85659
+  },
+  {
+   "id": "goregaon-west",
+   "name": "Goregaon (West)",
+   "lat": 19.15303,
+   "lon": 72.83571
+  },
+  {
+   "id": "grant-road",
+   "name": "Grant Road",
+   "lat": 18.96321,
+   "lon": 72.81806
+  },
+  {
+   "id": "gundavali",
+   "name": "Gundavali",
+   "lat": 19.11451,
+   "lon": 72.85515
+  },
+  {
+   "id": "hutatma-chowk",
+   "name": "Hutatma Chowk",
+   "lat": 18.93417,
+   "lon": 72.83251
+  },
+  {
+   "id": "i-c-colony",
+   "name": "I.C. Colony",
+   "lat": 19.24958,
+   "lon": 72.84574
+  },
+  {
+   "id": "jagannath-shankar-sheth",
+   "name": "Jagannath Shankar Sheth",
+   "lat": 18.96998,
+   "lon": 72.82119
+  },
+  {
+   "id": "jagruti-nagar",
+   "name": "Jagruti Nagar",
+   "lat": 19.09253,
+   "lon": 72.90194
+  },
+  {
+   "id": "jogeshwari-east",
+   "name": "Jogeshwari East",
+   "lat": 19.14294,
+   "lon": 72.85518
+  },
+  {
+   "id": "kalbadevi",
+   "name": "Kalbadevi",
+   "lat": 18.94633,
+   "lon": 72.8272
+  },
+  {
+   "id": "kandivali-west",
+   "name": "Kandivali West",
+   "lat": 19.214,
+   "lon": 72.83731
+  },
+  {
+   "id": "kashigaon",
+   "name": "Kashigaon",
+   "lat": 19.27766,
+   "lon": 72.88026
+  },
+  {
+   "id": "kurar-village",
+   "name": "Kurar Village",
+   "lat": 19.1871,
+   "lon": 72.85852
+  },
+  {
+   "id": "lower-malad",
+   "name": "Lower Malad",
+   "lat": 19.1731,
+   "lon": 72.83647
+  },
+  {
+   "id": "lower-oshiwara",
+   "name": "Lower Oshiwara",
+   "lat": 19.14072,
+   "lon": 72.83171
+  },
+  {
+   "id": "magathane",
+   "name": "Magathane",
+   "lat": 19.21712,
+   "lon": 72.86677
+  },
+  {
+   "id": "mahalaxmi",
+   "name": "Mahalaxmi",
+   "lat": 18.97946,
+   "lon": 72.82541
+  },
+  {
+   "id": "mahindra-mahindra",
+   "name": "Mahindra & Mahindra",
+   "lat": 19.20377,
+   "lon": 72.86332
+  },
+  {
+   "id": "malad-west",
+   "name": "Malad West",
+   "lat": 19.18529,
+   "lon": 72.83585
+  },
+  {
+   "id": "mandale",
+   "name": "Mandale",
+   "lat": 19.04956,
+   "lon": 72.93867
+  },
+  {
+   "id": "mankhurd",
+   "name": "Mankhurd",
+   "lat": 19.04919,
+   "lon": 72.93115
+  },
+  {
+   "id": "marol-naka",
+   "name": "Marol Naka",
+   "lat": 19.10846,
+   "lon": 72.87903
+  },
+  {
+   "id": "midc",
+   "name": "MIDC",
+   "lat": 19.11736,
+   "lon": 72.87365
+  },
+  {
+   "id": "miragaon",
+   "name": "Miragaon",
+   "lat": 19.271,
+   "lon": 72.88068
+  },
+  {
+   "id": "mogra",
+   "name": "Mogra",
+   "lat": 19.12845,
+   "lon": 72.85544
+  },
+  {
+   "id": "oshiwara",
+   "name": "Oshiwara",
+   "lat": 19.14604,
+   "lon": 72.83395
+  },
+  {
+   "id": "ovaripada",
+   "name": "Ovaripada",
+   "lat": 19.24294,
+   "lon": 72.86417
+  },
+  {
+   "id": "pandurang-wadi",
+   "name": "Pandurang Wadi",
+   "lat": 19.26009,
+   "lon": 72.87264
+  },
+  {
+   "id": "rashtriya-udyan",
+   "name": "Rashtriya Udyan",
+   "lat": 19.23462,
+   "lon": 72.86314
+  },
+  {
+   "id": "rushi-sankul",
+   "name": "Rushi Sankul",
+   "lat": 19.25662,
+   "lon": 72.85064
+  },
+  {
+   "id": "sahar-road",
+   "name": "Sahar Road",
+   "lat": 19.10216,
+   "lon": 72.86516
+  },
+  {
+   "id": "saki-naka",
+   "name": "Saki Naka",
+   "lat": 19.10353,
+   "lon": 72.88796
+  },
+  {
+   "id": "santacruz",
+   "name": "Santacruz",
+   "lat": 19.07917,
+   "lon": 72.8471
+  },
+  {
+   "id": "science-museum",
+   "name": "Science Museum",
+   "lat": 18.99089,
+   "lon": 72.82136
+  },
+  {
+   "id": "seepz",
+   "name": "SEEPZ",
+   "lat": 19.12576,
+   "lon": 72.87352
+  },
+  {
+   "id": "shimpoli",
+   "name": "Shimpoli",
+   "lat": 19.22283,
+   "lon": 72.84094
+  },
+  {
+   "id": "shitala-devi-mandir",
+   "name": "Shitala Devi Mandir",
+   "lat": 19.0385,
+   "lon": 72.84196
+  },
+  {
+   "id": "shivaji-chowk-chembur",
+   "name": "Shivaji Chowk (Chembur)",
+   "lat": 19.04794,
+   "lon": 72.90699
+  },
+  {
+   "id": "siddhivinayak-temple",
+   "name": "Siddhivinayak Temple",
+   "lat": 19.01588,
+   "lon": 72.83095
+  },
+  {
+   "id": "valnai",
+   "name": "Valnai",
+   "lat": 19.19682,
+   "lon": 72.83381
+  },
+  {
+   "id": "versova",
+   "name": "Versova",
+   "lat": 19.13026,
+   "lon": 72.82138
+  },
+  {
+   "id": "vidhan-bhavan",
+   "name": "Vidhan Bhavan",
+   "lat": 18.92478,
+   "lon": 72.82549
+  },
+  {
+   "id": "western-express-highway",
+   "name": "Western Express Highway",
+   "lat": 19.11586,
+   "lon": 72.85643
+  },
+  {
+   "id": "worli",
+   "name": "Worli",
+   "lat": 19.00861,
+   "lon": 72.81927
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+ "id": "kolkata",
+ "city": "Kolkata",
+ "network": "Kolkata Metro",
+ "osmBase": "2026-12-04T21:09:21Z",
+ "lines": [
+  {
+   "id": "blue",
+   "name": "Blue Line",
+   "ref": "Blue",
+   "colour": "#0000ff",
+   "paths": [
+    [
+     "shahid-khudiram",
+     "kavi-nazrul",
+     "gitanjali",
+     "masterda-surya-sen",
+     "netaji",
+     "mahanayak-uttam-kumar",
+     "rabindra-sarobar",
+     "kalighat",
+     "jatin-das-park",
+     "netaji-bhavan",
+     "rabindra-sadan",
+     "maidan",
+     "park-street",
+     "esplanade",
+     "chandni-chowk",
+     "central",
+     "mahatma-gandhi-road",
+     "girish-park",
+     "shobhabazar-sutanuti",
+     "shyambazar",
+     "belgachia",
+     "dum-dum",
+     "noapara",
+     "baranagar",
+     "dakshineshwar"
+    ]
+   ]
+  },
+  {
+   "id": "green",
+   "name": "Green Line",
+   "ref": "Green",
+   "colour": "#00843d",
+   "paths": [
+    [
+     "howrah-maidan",
+     "howrah",
+     "mahakaran",
+     "esplanade",
+     "sealdah",
+     "phoolbagan",
+     "salt-lake-stadium",
+     "bengal-chemical",
+     "city-centre",
+     "central-park",
+     "karunamoyee",
+     "salt-lake-sector-v"
+    ]
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "Orange Line",
+   "ref": "Orange",
+   "colour": "#f47421",
+   "paths": [
+    [
+     "beleghata",
+     "barun-sengupta",
+     "ritwik-ghatak",
+     "vip-bazar",
+     "hemanta-mukhopadhyay",
+     "kavi-sukanta",
+     "jyotirindra-nandi",
+     "satyajit-roy",
+     "kavi-subhash"
+    ]
+   ]
+  },
+  {
+   "id": "purple",
+   "name": "Purple Line",
+   "ref": "Purple",
+   "colour": "#800080",
+   "paths": [
+    [
+     "majerhat",
+     "taratala",
+     "behala-bazar",
+     "behala-chowrasta",
+     "sakherbazar",
+     "thakurpukur",
+     "joka"
+    ]
+   ]
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow Line",
+   "ref": "Yellow",
+   "colour": "#ffff00",
+   "paths": [
+    [
+     "jai-hind",
+     "jessore-road",
+     "dum-dum-cantonment",
+     "noapara"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "baranagar",
+   "name": "Baranagar",
+   "lat": 22.65309,
+   "lon": 88.38068
+  },
+  {
+   "id": "barun-sengupta",
+   "name": "Barun Sengupta",
+   "lat": 22.54381,
+   "lon": 88.39927
+  },
+  {
+   "id": "behala-bazar",
+   "name": "Behala Bazar",
+   "lat": 22.4988,
+   "lon": 88.31734
+  },
+  {
+   "id": "behala-chowrasta",
+   "name": "Behala Chowrasta",
+   "lat": 22.48741,
+   "lon": 88.31332
+  },
+  {
+   "id": "beleghata",
+   "name": "Beleghata",
+   "lat": 22.5507,
+   "lon": 88.40399
+  },
+  {
+   "id": "belgachia",
+   "name": "Belgachia",
+   "lat": 22.60602,
+   "lon": 88.38638
+  },
+  {
+   "id": "bengal-chemical",
+   "name": "Bengal Chemical",
+   "lat": 22.57998,
+   "lon": 88.40136
+  },
+  {
+   "id": "central",
+   "name": "Central",
+   "lat": 22.57247,
+   "lon": 88.35873
+  },
+  {
+   "id": "central-park",
+   "name": "Central Park",
+   "lat": 22.59038,
+   "lon": 88.41564
+  },
+  {
+   "id": "chandni-chowk",
+   "name": "Chandni Chowk",
+   "lat": 22.56701,
+   "lon": 88.35418
+  },
+  {
+   "id": "city-centre",
+   "name": "City Centre",
+   "lat": 22.58697,
+   "lon": 88.40793
+  },
+  {
+   "id": "dakshineshwar",
+   "name": "Dakshineshwar",
+   "lat": 22.65403,
+   "lon": 88.36375
+  },
+  {
+   "id": "dum-dum",
+   "name": "Dum Dum",
+   "lat": 22.62092,
+   "lon": 88.39284
+  },
+  {
+   "id": "dum-dum-cantonment",
+   "name": "Dum Dum Cantonment",
+   "lat": 22.6376,
+   "lon": 88.41216
+  },
+  {
+   "id": "esplanade",
+   "name": "Esplanade",
+   "lat": 22.56408,
+   "lon": 88.35051
+  },
+  {
+   "id": "girish-park",
+   "name": "Girish Park",
+   "lat": 22.58707,
+   "lon": 88.36292
+  },
+  {
+   "id": "gitanjali",
+   "name": "Gitanjali",
+   "lat": 22.46939,
+   "lon": 88.37002
+  },
+  {
+   "id": "hemanta-mukhopadhyay",
+   "name": "Hemanta Mukhopadhyay",
+   "lat": 22.51485,
+   "lon": 88.40143
+  },
+  {
+   "id": "howrah",
+   "name": "Howrah",
+   "lat": 22.58305,
+   "lon": 88.34073
+  },
+  {
+   "id": "howrah-maidan",
+   "name": "Howrah Maidan",
+   "lat": 22.58387,
+   "lon": 88.33403
+  },
+  {
+   "id": "jai-hind",
+   "name": "Jai Hind",
+   "lat": 22.6473,
+   "lon": 88.4373
+  },
+  {
+   "id": "jatin-das-park",
+   "name": "Jatin Das Park",
+   "lat": 22.52411,
+   "lon": 88.34647
+  },
+  {
+   "id": "jessore-road",
+   "name": "Jessore Road",
+   "lat": 22.63926,
+   "lon": 88.42977
+  },
+  {
+   "id": "joka",
+   "name": "Joka",
+   "lat": 22.45239,
+   "lon": 88.30183
+  },
+  {
+   "id": "jyotirindra-nandi",
+   "name": "Jyotirindra Nandi",
+   "lat": 22.49562,
+   "lon": 88.39845
+  },
+  {
+   "id": "kalighat",
+   "name": "Kalighat",
+   "lat": 22.51693,
+   "lon": 88.3458
+  },
+  {
+   "id": "karunamoyee",
+   "name": "Karunamoyee",
+   "lat": 22.58628,
+   "lon": 88.42155
+  },
+  {
+   "id": "kavi-nazrul",
+   "name": "Kavi Nazrul",
+   "lat": 22.46419,
+   "lon": 88.38058
+  },
+  {
+   "id": "kavi-subhash",
+   "name": "Kavi Subhash",
+   "lat": 22.47102,
+   "lon": 88.3982
+  },
+  {
+   "id": "kavi-sukanta",
+   "name": "Kavi Sukanta",
+   "lat": 22.5053,
+   "lon": 88.401
+  },
+  {
+   "id": "mahakaran",
+   "name": "Mahakaran",
+   "lat": 22.57205,
+   "lon": 88.35055
+  },
+  {
+   "id": "mahanayak-uttam-kumar",
+   "name": "Mahanayak Uttam Kumar",
+   "lat": 22.49478,
+   "lon": 88.34496
+  },
+  {
+   "id": "mahatma-gandhi-road",
+   "name": "Mahatma Gandhi Road",
+   "lat": 22.58094,
+   "lon": 88.36133
+  },
+  {
+   "id": "maidan",
+   "name": "Maidan",
+   "lat": 22.54954,
+   "lon": 88.34874
+  },
+  {
+   "id": "majerhat",
+   "name": "Majerhat",
+   "lat": 22.51907,
+   "lon": 88.32364
+  },
+  {
+   "id": "masterda-surya-sen",
+   "name": "Masterda Surya Sen",
+   "lat": 22.47344,
+   "lon": 88.36085
+  },
+  {
+   "id": "netaji",
+   "name": "Netaji",
+   "lat": 22.481,
+   "lon": 88.346
+  },
+  {
+   "id": "netaji-bhavan",
+   "name": "Netaji Bhavan",
+   "lat": 22.53324,
+   "lon": 88.34593
+  },
+  {
+   "id": "noapara",
+   "name": "Noapara",
+   "lat": 22.63996,
+   "lon": 88.39416
+  },
+  {
+   "id": "park-street",
+   "name": "Park Street",
+   "lat": 22.55513,
+   "lon": 88.35004
+  },
+  {
+   "id": "phoolbagan",
+   "name": "Phoolbagan",
+   "lat": 22.57206,
+   "lon": 88.39026
+  },
+  {
+   "id": "rabindra-sadan",
+   "name": "Rabindra Sadan",
+   "lat": 22.54161,
+   "lon": 88.34723
+  },
+  {
+   "id": "rabindra-sarobar",
+   "name": "Rabindra Sarobar",
+   "lat": 22.5074,
+   "lon": 88.34546
+  },
+  {
+   "id": "ritwik-ghatak",
+   "name": "Ritwik Ghatak",
+   "lat": 22.533,
+   "lon": 88.39642
+  },
+  {
+   "id": "sakherbazar",
+   "name": "Sakherbazar",
+   "lat": 22.4749,
+   "lon": 88.30991
+  },
+  {
+   "id": "salt-lake-sector-v",
+   "name": "Salt Lake Sector V",
+   "lat": 22.58092,
+   "lon": 88.42903
+  },
+  {
+   "id": "salt-lake-stadium",
+   "name": "Salt Lake Stadium",
+   "lat": 22.57297,
+   "lon": 88.4031
+  },
+  {
+   "id": "satyajit-roy",
+   "name": "Satyajit Roy",
+   "lat": 22.48468,
+   "lon": 88.39265
+  },
+  {
+   "id": "sealdah",
+   "name": "Sealdah",
+   "lat": 22.56644,
+   "lon": 88.37004
+  },
+  {
+   "id": "shahid-khudiram",
+   "name": "Shahid Khudiram",
+   "lat": 22.46595,
+   "lon": 88.39168
+  },
+  {
+   "id": "shobhabazar-sutanuti",
+   "name": "Shobhabazar Sutanuti",
+   "lat": 22.59583,
+   "lon": 88.36507
+  },
+  {
+   "id": "shyambazar",
+   "name": "Shyambazar",
+   "lat": 22.60142,
+   "lon": 88.37248
+  },
+  {
+   "id": "taratala",
+   "name": "Taratala",
+   "lat": 22.5077,
+   "lon": 88.32033
+  },
+  {
+   "id": "thakurpukur",
+   "name": "Thakurpukur",
+   "lat": 22.46441,
+   "lon": 88.30751
+  },
+  {
+   "id": "vip-bazar",
+   "name": "VIP Bazar",
+   "lat": 22.52469,
+   "lon": 88.39624
+  }
+ ]
+}
