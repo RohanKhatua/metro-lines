@@ -3,17 +3,18 @@ import { type Pt, dist, leftNormal, sub } from '../schematic/geometry.ts';
 import type { SchematicLayout } from '../schematic/index.ts';
 import type { Label } from '../schematic/labels.ts';
 import { type Frame, frame } from '../schematic/routing.ts';
+import { LINE_HEIGHT, routeInput, sizes } from './screen.ts';
 import type { City } from '../types.ts';
 
-export const LINE_WIDTH = 6;
-export const SPACING = 7.5;
-const RING = 5.2;
 
 type Props = {
   city: City;
   layout: SchematicLayout;
+  /** Labels with positions relative to their station, in px. */
   labels: Label[];
   t: number;
+  /** Zoom: screen px per map unit. Geometry is scaled here; strokes and text are not. */
+  k: number;
   line: string | null;
   station: string | null;
   onLine: (id: string | null) => void;
@@ -55,13 +56,14 @@ function chain(points: Pt[]): Pt[] {
   return out;
 }
 
-export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, station, onLine, onStation }: Props) {
+export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, line, station, onLine, onStation }: Props) {
   const g = layout.graph;
   const colour = useMemo(() => new Map(city.lines.map((l) => [l.id, l.colour])), [city]);
   const f: Frame = useMemo(
-    () => frame({ g, order: layout.order, geo: layout.geo, schematic: layout.schematic, bends: layout.bends, spacing: SPACING }, t),
-    [g, layout, t],
+    () => frame(routeInput(layout, k), t),
+    [layout, t, k],
   );
+  const { line: LINE_WIDTH, ring: RING, tick, compact } = sizes(k, layout.cell);
   const labelOf = useMemo(() => new Map(labels.map((l) => [l.id, l])), [labels]);
   const indexOf = useMemo(() => new Map(g.nodes.map((n, i) => [n.id, i])), [g]);
   // Neighbours of each station along each line, for tick direction.
@@ -84,7 +86,9 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, 
 
   return (
     <g>
-      {gridOpacity > 0 && <rect x={0} y={0} width={layout.width} height={layout.height} fill="url(#grid)" opacity={gridOpacity} />}
+      {gridOpacity > 0 && layout.cell * k >= 16 && (
+        <rect x={0} y={0} width={layout.width * k} height={layout.height * k} fill="url(#grid)" opacity={gridOpacity} />
+      )}
 
       {/* Lines: a white casing under each so crossings and bundles read cleanly. */}
       {f.lines.map((pl, i) => {
@@ -124,18 +128,18 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, 
         if (lines.length > 1) {
           const pts: Pt[] = [];
           for (const p of stops.values()) if (!pts.some((q) => dist(p, q) < 1)) pts.push(p);
-          const ordered = chain(pts);
+          const ordered = compact ? [f.nodes[i]] : chain(pts);
           const d = pathD(ordered);
           return (
             <g key={n.id} opacity={op} onClick={select} className="station">
               {ordered.length > 1 && (
                 <>
-                  <path d={d} stroke="#000" strokeWidth={RING * 2 + 4.4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  <path d={d} stroke="#000" strokeWidth={RING * 2 + RING * 0.85} strokeLinecap="round" strokeLinejoin="round" fill="none" />
                   <path d={d} stroke="#fff" strokeWidth={RING * 2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
                 </>
               )}
               {/* One ring where lines cross; a pill across a bundle of parallel lines. */}
-              {ordered.length === 1 && <circle cx={ordered[0].x} cy={ordered[0].y} r={RING} fill="#fff" stroke="#000" strokeWidth={2.2} />}
+              {ordered.length === 1 && <circle cx={ordered[0].x} cy={ordered[0].y} r={RING} fill="#fff" stroke="#000" strokeWidth={RING * 0.42} />}
               {selected && <circle cx={f.nodes[i].x} cy={f.nodes[i].y} r={RING + 9} className="pulse" />}
             </g>
           );
@@ -148,18 +152,19 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, 
         const nrm = leftNormal(dir);
         let side = 1;
         if (lab) {
+          // Label boxes are relative to the station.
           const c = { x: lab.box.x + lab.box.w / 2, y: lab.box.y + lab.box.h / 2 };
-          const s = sub(c, layout.schematic[i]);
+          const s = c;
           side = nrm.x * s.x + nrm.y * s.y >= 0 ? 1 : -1;
         }
-        const reach = LINE_WIDTH / 2 + 5;
+        const reach = LINE_WIDTH / 2 + tick;
         const terminus = nb.length < 2;
         const a = terminus ? { x: p.x - nrm.x * reach, y: p.y - nrm.y * reach } : p;
         const b = { x: p.x + nrm.x * reach * side, y: p.y + nrm.y * reach * side };
         const c = colour.get(l) ?? '#666';
         return (
           <g key={n.id} opacity={op} onClick={select} className="station">
-            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={c} strokeWidth={terminus ? 5 : 4.2} />
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={c} strokeWidth={terminus ? LINE_WIDTH * 0.9 : LINE_WIDTH * 0.75} />
             <circle cx={p.x} cy={p.y} r={10} fill="transparent" />
             {selected && <circle cx={p.x} cy={p.y} r={RING + 9} className="pulse" />}
           </g>
@@ -171,9 +176,9 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, 
         labels.map((lab) => {
           const i = indexOf.get(lab.id)!;
           const selected = station === lab.id;
-          if (labelOpacity === 0 && !selected) return null;
-          const dx = f.nodes[i].x - layout.schematic[i].x;
-          const dy = f.nodes[i].y - layout.schematic[i].y;
+          if ((labelOpacity === 0 || lab.hidden) && !selected) return null;
+          const dx = f.nodes[i].x;
+          const dy = f.nodes[i].y;
           const lines = [...f.stops[i].keys()];
           const interchange = lines.length > 1;
           return (
@@ -189,8 +194,8 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, line, 
                 onStation(selected ? null : lab.id);
               }}
             >
-              {lab.lines.map((s, k) => (
-                <tspan key={k} x={lab.x + dx} dy={k ? 13 : 0}>
+              {lab.lines.map((s, j) => (
+                <tspan key={j} x={lab.x + dx} dy={j ? LINE_HEIGHT : 0}>
                   {s}
                 </tspan>
               ))}

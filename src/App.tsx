@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CITY_IDS, CITY_NAMES } from './app/cities.ts';
-import { LINE_WIDTH, MetroMap, SPACING } from './app/MetroMap.tsx';
+import { MetroMap } from './app/MetroMap.tsx';
+import { FONT, FONT_SIZE, computeLabels, labelZoom } from './app/screen.ts';
 import { usePanZoom } from './app/usePanZoom.ts';
 import { useLayout } from './app/useLayout.ts';
-import { type Label, type Measure, approxMeasure, placeLabels } from './schematic/labels.ts';
-import { frame } from './schematic/routing.ts';
-import type { SchematicLayout } from './schematic/index.ts';
-
-const FONT = '500 11px "Mona Sans", system-ui, sans-serif';
+import { type Measure, approxMeasure } from './schematic/labels.ts';
 
 function cityFromHash(): string {
   const h = location.hash.replace(/^#\/?/, '').toLowerCase();
@@ -17,40 +14,12 @@ function cityFromHash(): string {
 function canvasMeasure(): Measure {
   try {
     const ctx = document.createElement('canvas').getContext('2d');
-    if (!ctx) return approxMeasure(11);
+    if (!ctx) return approxMeasure(FONT_SIZE);
     ctx.font = FONT;
     return (s) => ctx.measureText(s).width;
   } catch {
-    return approxMeasure(11);
+    return approxMeasure(FONT_SIZE);
   }
-}
-
-function computeLabels(layout: SchematicLayout, measure: Measure): Label[] {
-  const g = layout.graph;
-  const f = frame({ g, order: layout.order, geo: layout.geo, schematic: layout.schematic, bends: layout.bends, spacing: SPACING }, 1);
-  const neighbours = g.nodes.map(() => new Set<string>());
-  for (const p of g.paths) {
-    for (let i = 1; i < p.nodes.length; i++) {
-      neighbours[p.nodes[i]].add(g.nodes[p.nodes[i - 1]].id);
-      neighbours[p.nodes[i - 1]].add(g.nodes[p.nodes[i]].id);
-    }
-  }
-  return placeLabels(
-    g.nodes.map((n, i) => {
-      const k = f.stops[i].size;
-      let spread = 0;
-      for (const p of f.stops[i].values()) spread = Math.max(spread, Math.hypot(p.x - f.nodes[i].x, p.y - f.nodes[i].y));
-      return {
-        id: n.id,
-        name: n.name,
-        at: f.nodes[i],
-        radius: Math.max(spread + 6, k > 1 ? 8 : LINE_WIDTH / 2 + 5),
-        priority: (k > 1 ? 10 : 0) + g.adj[i].length,
-        neighbours: [...neighbours[i]],
-      };
-    }),
-    { fontSize: 11, lineHeight: 13, measure, lines: f.lines.map((l) => l.points), lineHalfWidth: LINE_WIDTH / 2 + 1 },
-  );
 }
 
 /** Space the floating panels take, so "fit" keeps the map clear of them. */
@@ -82,7 +51,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
-  const { ref, view, animating, fit, zoomBy } = usePanZoom<HTMLDivElement>();
+  const { ref, view, fit, zoomBy } = usePanZoom<HTMLDivElement>();
   const anim = useRef<number>(0);
 
   useEffect(() => {
@@ -120,14 +89,23 @@ export default function App() {
   useEffect(() => {
     if (!layout) return;
     // The layout includes label padding; fit the stations themselves a bit tighter.
-    fit(60, 60, layout.width - 120, layout.height - 120, { inset: insets() });
+    // On a small screen a big network would put stations a few px apart; open
+    // on its busiest part instead (Fit still shows the whole network).
+    const xs = layout.schematic.map((p) => p.x).sort((a, b) => a - b);
+    const ys = layout.schematic.map((p) => p.y).sort((a, b) => a - b);
+    const focus = { x: xs[xs.length >> 1], y: ys[ys.length >> 1] };
+    const phone = matchMedia('(max-width: 720px)').matches;
+    fit(60, 60, layout.width - 120, layout.height - 120, { inset: insets(), minK: phone ? 20 / layout.cell : 0, focus });
     const id = setTimeout(() => animateTo(1, 1600), 450);
     return () => clearTimeout(id);
   }, [layout, fit, animateTo]);
 
+  // Labels are placed per zoom step (√2 apart), so pinching and panning
+  // don't re-place them on every frame.
+  const zoomStep = labelZoom(view.k);
   const labels = useMemo(
-    () => (layout ? computeLabels(layout, fontsReady ? canvasMeasure() : approxMeasure(11)) : []),
-    [layout, fontsReady],
+    () => (layout ? computeLabels(layout, zoomStep, fontsReady ? canvasMeasure() : approxMeasure(FONT_SIZE)) : []),
+    [layout, fontsReady, zoomStep],
   );
 
   const stations = useMemo(() => {
@@ -202,19 +180,25 @@ export default function App() {
         {layout && city && (
           <svg className="map" role="img" aria-label={`${city.network}, ${city.city}: schematic map`}>
             <defs>
-              <pattern id="grid" x={140 % layout.cell} y={140 % layout.cell} width={layout.cell} height={layout.cell} patternUnits="userSpaceOnUse">
+              <pattern
+                id="grid"
+                x={(140 * view.k) % (layout.cell * view.k)}
+                y={(140 * view.k) % (layout.cell * view.k)}
+                width={layout.cell * view.k}
+                height={layout.cell * view.k}
+                patternUnits="userSpaceOnUse"
+              >
                 <circle cx={0} cy={0} r={1.3} fill="#d9d9d9" />
               </pattern>
             </defs>
-            <g
-              transform={`translate(${view.x} ${view.y}) scale(${view.k})`}
-              style={animating ? { transition: 'transform 500ms cubic-bezier(.2,.7,.2,1)' } : undefined}
-            >
+            {/* Only the pan is a transform; MetroMap scales the geometry itself so strokes and text keep their pixel size. */}
+            <g transform={`translate(${view.x} ${view.y})`}>
               <MetroMap
                 city={city}
                 layout={layout}
                 labels={labels}
                 t={t}
+                k={view.k}
                 line={line}
                 station={station}
                 onLine={setLine}

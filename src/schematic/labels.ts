@@ -1,6 +1,8 @@
 // Greedy label placement: each station tries eight positions around itself
 // (and a two-line version of long names) and takes the one that overlaps the
-// fewest lines, stations and already-placed labels.
+// fewest lines, stations and already-placed labels. Zoomed out, a label that
+// would still hit another label or station is hidden instead, so the
+// higher-priority ones (interchanges, termini, evenly spaced others) stay.
 
 import { type Pt, type Rect, rectsOverlap, segmentRectDistance } from './geometry.ts';
 
@@ -16,6 +18,8 @@ export type LabelInput = {
   priority: number;
   /** Stations next to this one along a line, for keeping labels on one side. */
   neighbours: string[];
+  /** Interchanges and termini: hidden only for another label, never for a station marker. */
+  essential?: boolean;
 };
 
 export type Side = 'E' | 'W' | 'N' | 'S' | 'NE' | 'NW' | 'SE' | 'SW';
@@ -31,6 +35,8 @@ export type Label = {
   anchor: 'start' | 'middle' | 'end';
   box: Rect;
   overlaps: number;
+  /** Hidden because it would collide with a label or station placed first. */
+  hidden: boolean;
 };
 
 const SIDES: { side: Side; dx: number; dy: number; pref: number }[] = [
@@ -78,6 +84,8 @@ export type LabelOptions = {
   /** Polylines of the drawn lines and their half width. */
   lines: Pt[][];
   lineHalfWidth: number;
+  /** Hide labels that collide with labels or stations instead of overlapping them. */
+  hideCollisions?: boolean;
 };
 
 function box(at: Pt, r: number, s: (typeof SIDES)[number], width: number, height: number, gap: number) {
@@ -104,6 +112,7 @@ export function placeLabels(stations: LabelInput[], opts: LabelOptions): Label[]
     }
   }
   const placed: Label[] = [];
+  const out: Label[] = [];
   const sideOf = new Map<string, Side>();
   const order = [...stations].sort((a, b) => b.priority - a.priority || a.at.x - b.at.x || a.at.y - b.at.y);
 
@@ -120,6 +129,8 @@ export function placeLabels(stations: LabelInput[], opts: LabelOptions): Label[]
         const { rect, anchor, tx } = box(st.at, st.radius, s, width, height, gap);
         const pad = { x: rect.x - 1, y: rect.y - 1, w: rect.w + 2, h: rect.h + 2 };
         let overlaps = 0;
+        let blockLabels = 0;
+        let blockStations = 0;
         let cost = s.pref + vi * 0.6;
         for (const sg of segs) {
           if (sg.maxX < pad.x - 6 || sg.minX > pad.x + pad.w + 6 || sg.maxY < pad.y - 6 || sg.minY > pad.y + pad.h + 6) continue;
@@ -132,12 +143,14 @@ export function placeLabels(stations: LabelInput[], opts: LabelOptions): Label[]
           const r = other.radius + 1;
           if (rectsOverlap(pad, { x: other.at.x - r, y: other.at.y - r, w: 2 * r, h: 2 * r })) {
             overlaps++;
+            blockStations++;
             cost += 10;
           }
         }
         for (const l of placed) {
           if (rectsOverlap(pad, l.box)) {
             overlaps++;
+            blockLabels++;
             cost += 30;
           }
         }
@@ -146,14 +159,17 @@ export function placeLabels(stations: LabelInput[], opts: LabelOptions): Label[]
         if (cost < bestCost) {
           bestCost = cost;
           const firstBaseline = rect.y + lineHeight * 0.5 + fontSize * 0.35;
-          best = { id: st.id, side: s.side, lines, x: tx, y: firstBaseline, anchor, box: rect, overlaps };
+          best = { id: st.id, side: s.side, lines, x: tx, y: firstBaseline, anchor, box: rect, overlaps, hidden: !!opts.hideCollisions && (blockLabels > 0 || (!st.essential && blockStations > 0)) };
         }
       }
     }
     if (best) {
-      placed.push(best);
-      sideOf.set(st.id, best.side);
+      out.push(best);
+      if (!best.hidden) {
+        placed.push(best);
+        sideOf.set(st.id, best.side);
+      }
     }
   }
-  return placed;
+  return out;
 }
