@@ -1,0 +1,376 @@
+{
+ "id": "copenhagen",
+ "city": "Copenhagen",
+ "network": "Metro",
+ "osmBase": "2026-12-04T21:12:21Z",
+ "lines": [
+  {
+   "id": "m1",
+   "name": "Metro M1",
+   "ref": "M1",
+   "colour": "#008d41",
+   "paths": [
+    [
+     "vanl-se",
+     "flintholm",
+     "lindevang",
+     "fasanvej",
+     "frederiksberg",
+     "forum",
+     "n-rreport",
+     "kongens-nytorv",
+     "christianshavn",
+     "islands-brygge",
+     "dr-byen",
+     "sundby",
+     "bella-center",
+     "restad",
+     "vestamager"
+    ]
+   ]
+  },
+  {
+   "id": "m2",
+   "name": "Metro M2",
+   "ref": "M2",
+   "colour": "#ffc600",
+   "paths": [
+    [
+     "vanl-se",
+     "flintholm",
+     "lindevang",
+     "fasanvej",
+     "frederiksberg",
+     "forum",
+     "n-rreport",
+     "kongens-nytorv",
+     "christianshavn",
+     "amagerbro",
+     "lergravsparken",
+     "resund",
+     "amager-strand",
+     "fem-ren",
+     "kastrup",
+     "lufthavnen"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "name": "Cityringen",
+   "ref": "M3",
+   "colour": "#ff0a0a",
+   "paths": [
+    [
+     "aksel-m-llers-have",
+     "nuuks-plads",
+     "n-rrebros-runddel",
+     "n-rrebro",
+     "skjolds-plads",
+     "vibenhus-runddel",
+     "poul-henningsens-plads",
+     "trianglen",
+     "sterport",
+     "marmorkirken",
+     "kongens-nytorv",
+     "gammel-strand",
+     "radhuspladsen",
+     "k-benhavns-hovedbanegard",
+     "enghave-plads",
+     "frederiksberg-alle",
+     "frederiksberg",
+     "aksel-m-llers-have"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "name": "Metro M4",
+   "ref": "M4",
+   "colour": "#009cd3",
+   "paths": [
+    [
+     "orientkaj",
+     "nordhavn",
+     "sterport",
+     "marmorkirken",
+     "kongens-nytorv",
+     "gammel-strand",
+     "radhuspladsen",
+     "k-benhavns-hovedbanegard",
+     "havneholmen",
+     "enghave-brygge",
+     "sluseholmen",
+     "mozarts-plads",
+     "k-benhavn-syd"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "aksel-m-llers-have",
+   "name": "Aksel Møllers Have",
+   "lat": 55.68605,
+   "lon": 12.53295
+  },
+  {
+   "id": "amager-strand",
+   "name": "Amager Strand",
+   "lat": 55.65614,
+   "lon": 12.63186
+  },
+  {
+   "id": "amagerbro",
+   "name": "Amagerbro",
+   "lat": 55.66336,
+   "lon": 12.60293
+  },
+  {
+   "id": "bella-center",
+   "name": "Bella Center",
+   "lat": 55.63807,
+   "lon": 12.58292
+  },
+  {
+   "id": "christianshavn",
+   "name": "Christianshavn",
+   "lat": 55.6721,
+   "lon": 12.59138
+  },
+  {
+   "id": "dr-byen",
+   "name": "DR Byen",
+   "lat": 55.65577,
+   "lon": 12.58902
+  },
+  {
+   "id": "enghave-brygge",
+   "name": "Enghave Brygge",
+   "lat": 55.65407,
+   "lon": 12.55651
+  },
+  {
+   "id": "enghave-plads",
+   "name": "Enghave Plads",
+   "lat": 55.66723,
+   "lon": 12.54679
+  },
+  {
+   "id": "fasanvej",
+   "name": "Fasanvej",
+   "lat": 55.68159,
+   "lon": 12.52357
+  },
+  {
+   "id": "fem-ren",
+   "name": "Femøren",
+   "lat": 55.64519,
+   "lon": 12.63833
+  },
+  {
+   "id": "flintholm",
+   "name": "Flintholm",
+   "lat": 55.68587,
+   "lon": 12.49949
+  },
+  {
+   "id": "forum",
+   "name": "Forum",
+   "lat": 55.68181,
+   "lon": 12.55254
+  },
+  {
+   "id": "frederiksberg",
+   "name": "Frederiksberg",
+   "lat": 55.68098,
+   "lon": 12.53209
+  },
+  {
+   "id": "frederiksberg-alle",
+   "name": "Frederiksberg Allé",
+   "lat": 55.67351,
+   "lon": 12.54061
+  },
+  {
+   "id": "gammel-strand",
+   "name": "Gammel Strand",
+   "lat": 55.67759,
+   "lon": 12.57893
+  },
+  {
+   "id": "havneholmen",
+   "name": "Havneholmen",
+   "lat": 55.66098,
+   "lon": 12.55933
+  },
+  {
+   "id": "islands-brygge",
+   "name": "Islands Brygge",
+   "lat": 55.66341,
+   "lon": 12.58521
+  },
+  {
+   "id": "k-benhavn-syd",
+   "name": "København Syd",
+   "lat": 55.65323,
+   "lon": 12.51554
+  },
+  {
+   "id": "k-benhavns-hovedbanegard",
+   "name": "Københavns Hovedbanegård",
+   "lat": 55.6714,
+   "lon": 12.56388
+  },
+  {
+   "id": "kastrup",
+   "name": "Kastrup",
+   "lat": 55.63572,
+   "lon": 12.64695
+  },
+  {
+   "id": "kongens-nytorv",
+   "name": "Kongens Nytorv",
+   "lat": 55.67963,
+   "lon": 12.58555
+  },
+  {
+   "id": "lergravsparken",
+   "name": "Lergravsparken",
+   "lat": 55.66224,
+   "lon": 12.61706
+  },
+  {
+   "id": "lindevang",
+   "name": "Lindevang",
+   "lat": 55.68345,
+   "lon": 12.51319
+  },
+  {
+   "id": "lufthavnen",
+   "name": "Lufthavnen",
+   "lat": 55.63091,
+   "lon": 12.64922
+  },
+  {
+   "id": "marmorkirken",
+   "name": "Marmorkirken",
+   "lat": 55.68512,
+   "lon": 12.58906
+  },
+  {
+   "id": "mozarts-plads",
+   "name": "Mozarts Plads",
+   "lat": 55.64896,
+   "lon": 12.53435
+  },
+  {
+   "id": "n-rrebro",
+   "name": "Nørrebro",
+   "lat": 55.70005,
+   "lon": 12.53797
+  },
+  {
+   "id": "n-rrebros-runddel",
+   "name": "Nørrebros Runddel",
+   "lat": 55.69353,
+   "lon": 12.54893
+  },
+  {
+   "id": "n-rreport",
+   "name": "Nørreport",
+   "lat": 55.68389,
+   "lon": 12.571
+  },
+  {
+   "id": "nordhavn",
+   "name": "Nordhavn",
+   "lat": 55.70743,
+   "lon": 12.59157
+  },
+  {
+   "id": "nuuks-plads",
+   "name": "Nuuks Plads",
+   "lat": 55.68848,
+   "lon": 12.54253
+  },
+  {
+   "id": "orientkaj",
+   "name": "Orientkaj",
+   "lat": 55.71184,
+   "lon": 12.59518
+  },
+  {
+   "id": "poul-henningsens-plads",
+   "name": "Poul Henningsens Plads",
+   "lat": 55.70948,
+   "lon": 12.57613
+  },
+  {
+   "id": "radhuspladsen",
+   "name": "Rådhuspladsen",
+   "lat": 55.67644,
+   "lon": 12.5682
+  },
+  {
+   "id": "restad",
+   "name": "Ørestad",
+   "lat": 55.62901,
+   "lon": 12.57935
+  },
+  {
+   "id": "resund",
+   "name": "Øresund",
+   "lat": 55.66144,
+   "lon": 12.62871
+  },
+  {
+   "id": "skjolds-plads",
+   "name": "Skjolds Plads",
+   "lat": 55.7035,
+   "lon": 12.54877
+  },
+  {
+   "id": "sluseholmen",
+   "name": "Sluseholmen",
+   "lat": 55.64585,
+   "lon": 12.54443
+  },
+  {
+   "id": "sterport",
+   "name": "Østerport",
+   "lat": 55.69288,
+   "lon": 12.58592
+  },
+  {
+   "id": "sundby",
+   "name": "Sundby",
+   "lat": 55.64525,
+   "lon": 12.58573
+  },
+  {
+   "id": "trianglen",
+   "name": "Trianglen",
+   "lat": 55.69925,
+   "lon": 12.57555
+  },
+  {
+   "id": "vanl-se",
+   "name": "Vanløse",
+   "lat": 55.68715,
+   "lon": 12.4925
+  },
+  {
+   "id": "vestamager",
+   "name": "Vestamager",
+   "lat": 55.61937,
+   "lon": 12.57558
+  },
+  {
+   "id": "vibenhus-runddel",
+   "name": "Vibenhus Runddel",
+   "lat": 55.7064,
+   "lon": 12.56478
+  }
+ ]
+}

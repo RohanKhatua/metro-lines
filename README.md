@@ -1,32 +1,111 @@
-# React + TypeScript + Vite
+# Metro Lines
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**[metro.rohankhatua.dev](https://metro.rohankhatua.dev)**
 
-Currently, two official plugins are available:
+A good metro map reduces a whole city to coloured lines and dots. Metro Lines
+does that reduction automatically: it takes a real metro network from
+OpenStreetMap and computes an **octilinear schematic** of it (every segment
+horizontal, vertical or at 45°, stations evenly spaced, the network's shape
+and topology kept), then draws it as a metro diagram.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Line colours come from the OSM `colour` tags; interchanges are white rings,
+  joined into a pill where parallel lines share a station.
+- A slider morphs between the geographic layout and the schematic one.
+- Search for a station to find it; click a line to pick it out.
+- Pan and zoom with a mouse, trackpad or touch.
 
-## React Compiler
+Cities: Bengaluru (Namma Metro), Chennai, Copenhagen, Delhi, Kolkata, Lisbon,
+Mumbai, Singapore, Vienna and Washington.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How the layout works
 
-## Expanding the Oxlint configuration
+The pipeline is in [`src/schematic/`](src/schematic), pure TypeScript with
+tests. It runs in a Web Worker in the browser (well under a second for Delhi's
+245 stations) and the result is cached in `localStorage`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+1. **Station graph** ([`graph.ts`](src/schematic/graph.ts)). One node per
+   station, one edge per pair of consecutive stations. Track that several
+   lines share becomes a single edge carrying all of them. Runs of degree-2
+   stations between termini and junctions are collected as *chains*.
+2. **Grid layout** ([`layout.ts`](src/schematic/layout.ts)). Multicriteria
+   hill climbing on an integer grid, after Stott, Rodgers et al.,
+   *Automatic Metro Map Layout Using Multicriteria Optimization* (IEEE TVCG,
+   2011). Stations start at their geographic position, scaled so a typical
+   edge is two cells, and snapped to free cells. Each pass then tries moving
+   every station to each free cell within a radius (shrinking from 4 to 1),
+   most expensive stations first, and keeps a move if it lowers the cost
+   without breaking a hard rule. Chains are also moved as one block, and
+   re-spaced evenly along an octilinear route between their end stations.
+   Empty grid columns and rows are removed where that keeps every edge's
+   direction.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+   | Soft criterion | Cost |
+   | --- | --- |
+   | Octilinearity | an edge not at a multiple of 45° (it then needs a bend) |
+   | Edge length | an edge longer than one step (diagonal steps count as one) |
+   | Direction | an edge pointing away from where it points on the ground |
+   | Line bends | a line turning at a station: 45° is cheap, 135° expensive |
+
+   Hard rules, which a move may never make worse: two stations never share a
+   cell; no new edge crossings; the clockwise order of a station's neighbours
+   stays as on the ground (so the map keeps the city's topology); no station
+   sits on or right next to an edge it isn't part of.
+3. **Routing** ([`routing.ts`](src/schematic/routing.ts)). An edge that is
+   still not octilinear is drawn as one diagonal and one straight piece, with
+   the bend on the side that keeps lines straightest through its stations.
+   Lines that share an edge are ordered by following them until they part:
+   the one that turns further left takes the left side, so bundles fan out
+   without crossing. Each line is offset sideways within its bundle and the
+   offsets are mitred at bends.
+4. **Labels** ([`labels.ts`](src/schematic/labels.ts)). Greedy placement:
+   interchanges first, each label tries eight positions (and a two-line
+   version of a long name) and takes the one that covers the fewest lines,
+   stations and other labels, preferring the same side as its neighbours.
+
+The morph interpolates each station between its two positions and redraws the
+bundles at every frame.
+
+## Data and licence
+
+Station and line data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+available under the [Open Database Licence (ODbL)](https://opendatacommons.org/licenses/odbl/).
+The files in [`data/`](data) are a derived database under the same licence.
+
+The app never calls OpenStreetMap at runtime. `scripts/fetch-city.ts` queries
+the Overpass API once per city (trying several public mirrors with
+exponential backoff) and writes a compact normalized file,
+`data/<city>.json`: lines with name, colour and ordered station ids (one list
+per branch), and stations with name and coordinates. Normalizing merges stop
+positions and platforms into stations (same stop area, or same name within
+700 m), drops lines tagged as under construction, and folds the two
+directions of a route, short turns and skipped stops into one path.
+
+This is not an official map of any network, and it doesn't use any
+operator's map design.
+
+## Add a city
+
+1. Add an entry to [`scripts/cities.ts`](scripts/cities.ts): a bounding box,
+   the OSM `route` values to include (usually `subway`), and a regex for the
+   `network` tag. `stripName` removes noise such as "Metro Station" from
+   station names; `colours` fills in a line OSM has no colour for.
+2. `bun run fetch-city <id>` fetches it and writes `data/<id>.json`. The raw
+   response is kept in `.cache/`, so you can tune the config and re-run with
+   `--offline`.
+3. Add the display name to `CITY_NAMES` in `src/app/cities.ts`.
+4. `bun run test` checks that every city in `data/` lays out with every edge
+   drawable, no stations sharing a cell, and no more crossings than on the
+   ground. Then look at it with `bun dev`.
+
+## Develop
+
+```sh
+bun install
+bun dev             # http://localhost:5173
+bun run test        # vitest
+bun run lint && bun run type-check
+bun run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Every push to `main` deploys to Cloudflare Workers (static assets, no Worker
+script) through `.github/workflows/deploy.yml`.

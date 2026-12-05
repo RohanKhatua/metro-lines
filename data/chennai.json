@@ -1,0 +1,400 @@
+{
+ "id": "chennai",
+ "city": "Chennai",
+ "network": "Chennai Metro",
+ "osmBase": "2026-12-04T21:08:20Z",
+ "lines": [
+  {
+   "id": "1",
+   "name": "Blue Line",
+   "ref": "1",
+   "colour": "#3281c4",
+   "paths": [
+    [
+     "chennai-international-airport",
+     "meenambakkam",
+     "nanganallur-road",
+     "alandur",
+     "guindy",
+     "little-mount",
+     "saidapet",
+     "nandanam",
+     "teynampet",
+     "ag-dms",
+     "thousand-lights",
+     "lic",
+     "government-estate",
+     "central",
+     "high-court",
+     "mannadi",
+     "washermanpet",
+     "sir-theagaraya-college",
+     "tondiarpet",
+     "new-washermanpet",
+     "tollgate",
+     "kaladipet",
+     "thiruvottiyur-theradi",
+     "thiruvottiyur",
+     "wimco-nagar",
+     "wimco-nagar-depot"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Green Line",
+   "ref": "2",
+   "colour": "#53b848",
+   "paths": [
+    [
+     "saint-thomas-mount",
+     "alandur",
+     "ekkattuthangal",
+     "ashok-nagar",
+     "vadapalani",
+     "arumbakkam",
+     "cmbt",
+     "koyambedu",
+     "thirumangalam",
+     "anna-nagar-tower",
+     "anna-nagar-east",
+     "shenoy-nagar",
+     "pachaiyappa-s-college",
+     "kilpauk",
+     "nehru-park",
+     "egmore",
+     "central"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Yellow Line",
+   "ref": "4",
+   "colour": "#ffdf00",
+   "paths": [
+    [
+     "vadapalani",
+     "porur-junction",
+     "porur-bypass",
+     "thelliyaragaram",
+     "iyappanthangal",
+     "kattupakkam",
+     "kumananchavadi",
+     "karayanchavadi",
+     "poonamallee-government-hospital",
+     "poonamallee-bus-stand",
+     "poonamallee-bypass"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "ag-dms",
+   "name": "AG-DMS",
+   "lat": 13.04587,
+   "lon": 80.24828
+  },
+  {
+   "id": "alandur",
+   "name": "Alandur",
+   "lat": 13.00422,
+   "lon": 80.20154
+  },
+  {
+   "id": "anna-nagar-east",
+   "name": "Anna Nagar East",
+   "lat": 13.08461,
+   "lon": 80.21949
+  },
+  {
+   "id": "anna-nagar-tower",
+   "name": "Anna Nagar Tower",
+   "lat": 13.08498,
+   "lon": 80.20889
+  },
+  {
+   "id": "arumbakkam",
+   "name": "Arumbakkam",
+   "lat": 13.06167,
+   "lon": 80.21165
+  },
+  {
+   "id": "ashok-nagar",
+   "name": "Ashok Nagar",
+   "lat": 13.03553,
+   "lon": 80.2112
+  },
+  {
+   "id": "central",
+   "name": "Central",
+   "lat": 13.08173,
+   "lon": 80.27392
+  },
+  {
+   "id": "chennai-international-airport",
+   "name": "Chennai International Airport",
+   "lat": 12.9808,
+   "lon": 80.16417
+  },
+  {
+   "id": "cmbt",
+   "name": "CMBT",
+   "lat": 13.06853,
+   "lon": 80.20394
+  },
+  {
+   "id": "egmore",
+   "name": "Egmore",
+   "lat": 13.08028,
+   "lon": 80.26306
+  },
+  {
+   "id": "ekkattuthangal",
+   "name": "Ekkattuthangal",
+   "lat": 13.01695,
+   "lon": 80.20543
+  },
+  {
+   "id": "government-estate",
+   "name": "Government Estate",
+   "lat": 13.06966,
+   "lon": 80.27306
+  },
+  {
+   "id": "guindy",
+   "name": "Guindy",
+   "lat": 13.00926,
+   "lon": 80.21308
+  },
+  {
+   "id": "high-court",
+   "name": "High Court",
+   "lat": 13.08721,
+   "lon": 80.28497
+  },
+  {
+   "id": "iyappanthangal",
+   "name": "Iyappanthangal",
+   "lat": 13.03826,
+   "lon": 80.13477
+  },
+  {
+   "id": "kaladipet",
+   "name": "Kaladipet",
+   "lat": 13.15067,
+   "lon": 80.29939
+  },
+  {
+   "id": "karayanchavadi",
+   "name": "Karayanchavadi",
+   "lat": 13.04674,
+   "lon": 80.11069
+  },
+  {
+   "id": "kattupakkam",
+   "name": "Kattupakkam",
+   "lat": 13.04206,
+   "lon": 80.12518
+  },
+  {
+   "id": "kilpauk",
+   "name": "Kilpauk",
+   "lat": 13.07764,
+   "lon": 80.24262
+  },
+  {
+   "id": "koyambedu",
+   "name": "Koyambedu",
+   "lat": 13.07344,
+   "lon": 80.19487
+  },
+  {
+   "id": "kumananchavadi",
+   "name": "Kumananchavadi",
+   "lat": 13.04476,
+   "lon": 80.11855
+  },
+  {
+   "id": "lic",
+   "name": "LIC",
+   "lat": 13.06437,
+   "lon": 80.26585
+  },
+  {
+   "id": "little-mount",
+   "name": "Little Mount",
+   "lat": 13.01465,
+   "lon": 80.22414
+  },
+  {
+   "id": "mannadi",
+   "name": "Mannadi",
+   "lat": 13.09536,
+   "lon": 80.28612
+  },
+  {
+   "id": "meenambakkam",
+   "name": "Meenambakkam",
+   "lat": 12.98765,
+   "lon": 80.17645
+  },
+  {
+   "id": "nandanam",
+   "name": "Nandanam",
+   "lat": 13.0317,
+   "lon": 80.24118
+  },
+  {
+   "id": "nanganallur-road",
+   "name": "Nanganallur Road",
+   "lat": 12.99986,
+   "lon": 80.19399
+  },
+  {
+   "id": "nehru-park",
+   "name": "Nehru Park",
+   "lat": 13.07878,
+   "lon": 80.25047
+  },
+  {
+   "id": "new-washermanpet",
+   "name": "New Washermanpet",
+   "lat": 13.13452,
+   "lon": 80.293
+  },
+  {
+   "id": "pachaiyappa-s-college",
+   "name": "Pachaiyappa's College",
+   "lat": 13.07555,
+   "lon": 80.23286
+  },
+  {
+   "id": "poonamallee-bus-stand",
+   "name": "Poonamallee Bus Stand",
+   "lat": 13.05091,
+   "lon": 80.09485
+  },
+  {
+   "id": "poonamallee-bypass",
+   "name": "Poonamallee Bypass",
+   "lat": 13.04805,
+   "lon": 80.08197
+  },
+  {
+   "id": "poonamallee-government-hospital",
+   "name": "Poonamallee Government Hospital",
+   "lat": 13.04971,
+   "lon": 80.1021
+  },
+  {
+   "id": "porur-bypass",
+   "name": "Porur Bypass",
+   "lat": 13.03623,
+   "lon": 80.15006
+  },
+  {
+   "id": "porur-junction",
+   "name": "Porur Junction",
+   "lat": 13.03588,
+   "lon": 80.15677
+  },
+  {
+   "id": "saidapet",
+   "name": "Saidapet",
+   "lat": 13.02396,
+   "lon": 80.22808
+  },
+  {
+   "id": "saint-thomas-mount",
+   "name": "Saint Thomas Mount",
+   "lat": 12.99504,
+   "lon": 80.19837
+  },
+  {
+   "id": "shenoy-nagar",
+   "name": "Shenoy Nagar",
+   "lat": 13.0788,
+   "lon": 80.22513
+  },
+  {
+   "id": "sir-theagaraya-college",
+   "name": "Sir Theagaraya College",
+   "lat": 13.11576,
+   "lon": 80.28473
+  },
+  {
+   "id": "teynampet",
+   "name": "Teynampet",
+   "lat": 13.03682,
+   "lon": 80.24642
+  },
+  {
+   "id": "thelliyaragaram",
+   "name": "Thelliyaragaram",
+   "lat": 13.03692,
+   "lon": 80.14151
+  },
+  {
+   "id": "thirumangalam",
+   "name": "Thirumangalam",
+   "lat": 13.08524,
+   "lon": 80.20159
+  },
+  {
+   "id": "thiruvottiyur",
+   "name": "Thiruvottiyur",
+   "lat": 13.1718,
+   "lon": 80.30527
+  },
+  {
+   "id": "thiruvottiyur-theradi",
+   "name": "Thiruvottiyur Theradi",
+   "lat": 13.16028,
+   "lon": 80.30246
+  },
+  {
+   "id": "thousand-lights",
+   "name": "Thousand Lights",
+   "lat": 13.0586,
+   "lon": 80.25876
+  },
+  {
+   "id": "tollgate",
+   "name": "Tollgate",
+   "lat": 13.14313,
+   "lon": 80.29633
+  },
+  {
+   "id": "tondiarpet",
+   "name": "Tondiarpet",
+   "lat": 13.12452,
+   "lon": 80.28886
+  },
+  {
+   "id": "vadapalani",
+   "name": "Vadapalani",
+   "lat": 13.05035,
+   "lon": 80.21153
+  },
+  {
+   "id": "washermanpet",
+   "name": "Washermanpet",
+   "lat": 13.10797,
+   "lon": 80.28098
+  },
+  {
+   "id": "wimco-nagar",
+   "name": "Wimco Nagar",
+   "lat": 13.17929,
+   "lon": 80.30734
+  },
+  {
+   "id": "wimco-nagar-depot",
+   "name": "Wimco Nagar Depot",
+   "lat": 13.18395,
+   "lon": 80.30904
+  }
+ ]
+}

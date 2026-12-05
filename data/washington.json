@@ -1,0 +1,852 @@
+{
+ "id": "washington",
+ "city": "Washington",
+ "network": "Metrorail",
+ "osmBase": "2026-11-16T14:58:21Z",
+ "lines": [
+  {
+   "id": "b",
+   "name": "WMATA Blue Line",
+   "ref": "B",
+   "colour": "#009cde",
+   "paths": [
+    [
+     "franconia-springfield",
+     "van-dorn-street",
+     "king-street-old-town",
+     "braddock-road",
+     "potomac-yard",
+     "ronald-reagan-washington-national-airport",
+     "crystal-city",
+     "pentagon-city",
+     "pentagon",
+     "arlington-cemetery",
+     "rosslyn",
+     "foggy-bottom-gwu",
+     "farragut-west",
+     "mcpherson-square",
+     "metro-center",
+     "federal-triangle",
+     "smithsonian",
+     "l-enfant-plaza",
+     "federal-center-southwest",
+     "capitol-south",
+     "eastern-market",
+     "potomac-avenue",
+     "stadium-armory",
+     "benning-road",
+     "capitol-heights",
+     "addison-road",
+     "morgan-boulevard",
+     "downtown-largo"
+    ]
+   ]
+  },
+  {
+   "id": "g",
+   "name": "WMATA Green Line",
+   "ref": "G",
+   "colour": "#00b140",
+   "paths": [
+    [
+     "greenbelt",
+     "college-park-university-of-maryland",
+     "hyattsville-crossing",
+     "west-hyattsville",
+     "fort-totten",
+     "georgia-avenue-petworth",
+     "columbia-heights",
+     "u-street",
+     "shaw-howard-university",
+     "mount-vernon-square",
+     "gallery-place",
+     "archives",
+     "l-enfant-plaza",
+     "waterfront",
+     "navy-yard-ballpark",
+     "anacostia",
+     "congress-heights",
+     "southern-avenue",
+     "naylor-road",
+     "suitland",
+     "branch-avenue"
+    ]
+   ]
+  },
+  {
+   "id": "o",
+   "name": "WMATA Orange Line",
+   "ref": "O",
+   "colour": "#ed8b00",
+   "paths": [
+    [
+     "new-carrollton",
+     "landover",
+     "cheverly",
+     "deanwood",
+     "minnesota-avenue",
+     "stadium-armory",
+     "potomac-avenue",
+     "eastern-market",
+     "capitol-south",
+     "federal-center-southwest",
+     "l-enfant-plaza",
+     "smithsonian",
+     "federal-triangle",
+     "metro-center",
+     "mcpherson-square",
+     "farragut-west",
+     "foggy-bottom-gwu",
+     "rosslyn",
+     "court-house",
+     "clarendon",
+     "virginia-square-gmu",
+     "ballston-mu",
+     "east-falls-church",
+     "west-falls-church-vt",
+     "dunn-loring-merrifield",
+     "vienna-fairfax-gmu"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "name": "WMATA Red Line",
+   "ref": "R",
+   "colour": "#bf0d3e",
+   "paths": [
+    [
+     "glenmont",
+     "wheaton",
+     "forest-glen",
+     "silver-spring",
+     "takoma",
+     "fort-totten",
+     "brookland-cua",
+     "rhode-island-avenue-brentwood",
+     "noma-gallaudet-u",
+     "union",
+     "judiciary-square",
+     "gallery-place",
+     "metro-center",
+     "farragut-north",
+     "dupont-circle",
+     "woodley-park",
+     "cleveland-park",
+     "van-ness-udc",
+     "tenleytown-au",
+     "friendship-heights",
+     "bethesda",
+     "medical-center",
+     "grosvenor-strathmore",
+     "north-bethesda",
+     "twinbrook",
+     "rockville",
+     "shady-grove"
+    ]
+   ]
+  },
+  {
+   "id": "s",
+   "name": "WMATA Silver Line",
+   "ref": "S",
+   "colour": "#919d9d",
+   "paths": [
+    [
+     "downtown-largo",
+     "morgan-boulevard",
+     "addison-road",
+     "capitol-heights",
+     "benning-road",
+     "stadium-armory",
+     "potomac-avenue",
+     "eastern-market",
+     "capitol-south",
+     "federal-center-southwest",
+     "l-enfant-plaza",
+     "smithsonian",
+     "federal-triangle",
+     "metro-center",
+     "mcpherson-square",
+     "farragut-west",
+     "foggy-bottom-gwu",
+     "rosslyn",
+     "court-house",
+     "clarendon",
+     "virginia-square-gmu",
+     "ballston-mu",
+     "east-falls-church",
+     "mclean",
+     "tysons",
+     "greensboro",
+     "spring-hill",
+     "wiehle-reston-east",
+     "reston-town-center",
+     "herndon",
+     "innovation-center",
+     "washington-dulles-international-airport",
+     "loudoun-gateway",
+     "ashburn"
+    ],
+    [
+     "new-carrollton",
+     "landover",
+     "cheverly",
+     "deanwood",
+     "minnesota-avenue",
+     "stadium-armory",
+     "potomac-avenue",
+     "eastern-market",
+     "capitol-south",
+     "federal-center-southwest",
+     "l-enfant-plaza",
+     "smithsonian",
+     "federal-triangle",
+     "metro-center",
+     "mcpherson-square",
+     "farragut-west",
+     "foggy-bottom-gwu",
+     "rosslyn",
+     "court-house",
+     "clarendon",
+     "virginia-square-gmu",
+     "ballston-mu",
+     "east-falls-church",
+     "mclean",
+     "tysons",
+     "greensboro",
+     "spring-hill",
+     "wiehle-reston-east",
+     "reston-town-center",
+     "herndon",
+     "innovation-center",
+     "washington-dulles-international-airport",
+     "loudoun-gateway",
+     "ashburn"
+    ]
+   ]
+  },
+  {
+   "id": "y",
+   "name": "WMATA Yellow Line",
+   "ref": "Y",
+   "colour": "#ffd100",
+   "paths": [
+    [
+     "greenbelt",
+     "college-park-university-of-maryland",
+     "hyattsville-crossing",
+     "west-hyattsville",
+     "fort-totten",
+     "georgia-avenue-petworth",
+     "columbia-heights",
+     "u-street",
+     "shaw-howard-university",
+     "mount-vernon-square",
+     "gallery-place",
+     "archives",
+     "l-enfant-plaza",
+     "pentagon",
+     "pentagon-city",
+     "crystal-city",
+     "ronald-reagan-washington-national-airport",
+     "potomac-yard",
+     "braddock-road",
+     "king-street-old-town",
+     "eisenhower-avenue",
+     "huntington"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "addison-road",
+   "name": "Addison Road",
+   "lat": 38.88673,
+   "lon": -76.89418
+  },
+  {
+   "id": "anacostia",
+   "name": "Anacostia",
+   "lat": 38.86313,
+   "lon": -76.9956
+  },
+  {
+   "id": "archives",
+   "name": "Archives",
+   "lat": 38.89367,
+   "lon": -77.02192
+  },
+  {
+   "id": "arlington-cemetery",
+   "name": "Arlington Cemetery",
+   "lat": 38.88459,
+   "lon": -77.0631
+  },
+  {
+   "id": "ashburn",
+   "name": "Ashburn",
+   "lat": 39.00504,
+   "lon": -77.49128
+  },
+  {
+   "id": "ballston-mu",
+   "name": "Ballston–MU",
+   "lat": 38.8823,
+   "lon": -77.11174
+  },
+  {
+   "id": "benning-road",
+   "name": "Benning Road",
+   "lat": 38.89109,
+   "lon": -76.93854
+  },
+  {
+   "id": "bethesda",
+   "name": "Bethesda",
+   "lat": 38.98435,
+   "lon": -77.09413
+  },
+  {
+   "id": "braddock-road",
+   "name": "Braddock Road",
+   "lat": 38.81414,
+   "lon": -77.05367
+  },
+  {
+   "id": "branch-avenue",
+   "name": "Branch Avenue",
+   "lat": 38.8269,
+   "lon": -76.91212
+  },
+  {
+   "id": "brookland-cua",
+   "name": "Brookland–CUA",
+   "lat": 38.93313,
+   "lon": -76.99452
+  },
+  {
+   "id": "capitol-heights",
+   "name": "Capitol Heights",
+   "lat": 38.88946,
+   "lon": -76.9122
+  },
+  {
+   "id": "capitol-south",
+   "name": "Capitol South",
+   "lat": 38.8851,
+   "lon": -77.00603
+  },
+  {
+   "id": "cheverly",
+   "name": "Cheverly",
+   "lat": 38.91663,
+   "lon": -76.91666
+  },
+  {
+   "id": "clarendon",
+   "name": "Clarendon",
+   "lat": 38.88677,
+   "lon": -77.0954
+  },
+  {
+   "id": "cleveland-park",
+   "name": "Cleveland Park",
+   "lat": 38.93476,
+   "lon": -77.05799
+  },
+  {
+   "id": "college-park-university-of-maryland",
+   "name": "College Park–University of Maryland",
+   "lat": 38.9783,
+   "lon": -76.92834
+  },
+  {
+   "id": "columbia-heights",
+   "name": "Columbia Heights",
+   "lat": 38.92837,
+   "lon": -77.03263
+  },
+  {
+   "id": "congress-heights",
+   "name": "Congress Heights",
+   "lat": 38.84487,
+   "lon": -76.98787
+  },
+  {
+   "id": "court-house",
+   "name": "Court House",
+   "lat": 38.89011,
+   "lon": -77.08735
+  },
+  {
+   "id": "crystal-city",
+   "name": "Crystal City",
+   "lat": 38.85782,
+   "lon": -77.05027
+  },
+  {
+   "id": "deanwood",
+   "name": "Deanwood",
+   "lat": 38.90807,
+   "lon": -76.93534
+  },
+  {
+   "id": "downtown-largo",
+   "name": "Downtown Largo",
+   "lat": 38.90046,
+   "lon": -76.84474
+  },
+  {
+   "id": "dunn-loring-merrifield",
+   "name": "Dunn Loring–Merrifield",
+   "lat": 38.88359,
+   "lon": -77.22758
+  },
+  {
+   "id": "dupont-circle",
+   "name": "Dupont Circle",
+   "lat": 38.90976,
+   "lon": -77.04352
+  },
+  {
+   "id": "east-falls-church",
+   "name": "East Falls Church",
+   "lat": 38.88599,
+   "lon": -77.15683
+  },
+  {
+   "id": "eastern-market",
+   "name": "Eastern Market",
+   "lat": 38.88449,
+   "lon": -76.99565
+  },
+  {
+   "id": "eisenhower-avenue",
+   "name": "Eisenhower Avenue",
+   "lat": 38.80037,
+   "lon": -77.07111
+  },
+  {
+   "id": "farragut-north",
+   "name": "Farragut North",
+   "lat": 38.90329,
+   "lon": -77.03974
+  },
+  {
+   "id": "farragut-west",
+   "name": "Farragut West",
+   "lat": 38.90137,
+   "lon": -77.04041
+  },
+  {
+   "id": "federal-center-southwest",
+   "name": "Federal Center Southwest",
+   "lat": 38.8851,
+   "lon": -77.01511
+  },
+  {
+   "id": "federal-triangle",
+   "name": "Federal Triangle",
+   "lat": 38.89341,
+   "lon": -77.02808
+  },
+  {
+   "id": "foggy-bottom-gwu",
+   "name": "Foggy Bottom–GWU",
+   "lat": 38.90073,
+   "lon": -77.05037
+  },
+  {
+   "id": "forest-glen",
+   "name": "Forest Glen",
+   "lat": 39.015,
+   "lon": -77.0429
+  },
+  {
+   "id": "fort-totten",
+   "name": "Fort Totten",
+   "lat": 38.95177,
+   "lon": -77.00237
+  },
+  {
+   "id": "franconia-springfield",
+   "name": "Franconia–Springfield",
+   "lat": 38.7666,
+   "lon": -77.16775
+  },
+  {
+   "id": "friendship-heights",
+   "name": "Friendship Heights",
+   "lat": 38.95988,
+   "lon": -77.08523
+  },
+  {
+   "id": "gallery-place",
+   "name": "Gallery Place",
+   "lat": 38.89844,
+   "lon": -77.02197
+  },
+  {
+   "id": "georgia-avenue-petworth",
+   "name": "Georgia Avenue–Petworth",
+   "lat": 38.93681,
+   "lon": -77.02396
+  },
+  {
+   "id": "glenmont",
+   "name": "Glenmont",
+   "lat": 39.06178,
+   "lon": -77.05359
+  },
+  {
+   "id": "greenbelt",
+   "name": "Greenbelt",
+   "lat": 39.0111,
+   "lon": -76.91118
+  },
+  {
+   "id": "greensboro",
+   "name": "Greensboro",
+   "lat": 38.92129,
+   "lon": -77.23419
+  },
+  {
+   "id": "grosvenor-strathmore",
+   "name": "Grosvenor–Strathmore",
+   "lat": 39.02953,
+   "lon": -77.10402
+  },
+  {
+   "id": "herndon",
+   "name": "Herndon",
+   "lat": 38.95278,
+   "lon": -77.38455
+  },
+  {
+   "id": "huntington",
+   "name": "Huntington",
+   "lat": 38.79383,
+   "lon": -77.0753
+  },
+  {
+   "id": "hyattsville-crossing",
+   "name": "Hyattsville Crossing",
+   "lat": 38.96531,
+   "lon": -76.95634
+  },
+  {
+   "id": "innovation-center",
+   "name": "Innovation Center",
+   "lat": 38.96093,
+   "lon": -77.41577
+  },
+  {
+   "id": "judiciary-square",
+   "name": "Judiciary Square",
+   "lat": 38.89608,
+   "lon": -77.01667
+  },
+  {
+   "id": "king-street-old-town",
+   "name": "King Street–Old Town",
+   "lat": 38.80681,
+   "lon": -77.06067
+  },
+  {
+   "id": "l-enfant-plaza",
+   "name": "L'Enfant Plaza",
+   "lat": 38.88493,
+   "lon": -77.02192
+  },
+  {
+   "id": "landover",
+   "name": "Landover",
+   "lat": 38.9335,
+   "lon": -76.89126
+  },
+  {
+   "id": "loudoun-gateway",
+   "name": "Loudoun Gateway",
+   "lat": 38.99214,
+   "lon": -77.46082
+  },
+  {
+   "id": "mclean",
+   "name": "McLean",
+   "lat": 38.92452,
+   "lon": -77.21013
+  },
+  {
+   "id": "mcpherson-square",
+   "name": "McPherson Square",
+   "lat": 38.90137,
+   "lon": -77.03209
+  },
+  {
+   "id": "medical-center",
+   "name": "Medical Center",
+   "lat": 38.99885,
+   "lon": -77.09683
+  },
+  {
+   "id": "metro-center",
+   "name": "Metro Center",
+   "lat": 38.89831,
+   "lon": -77.02798
+  },
+  {
+   "id": "minnesota-avenue",
+   "name": "Minnesota Avenue",
+   "lat": 38.89916,
+   "lon": -76.94674
+  },
+  {
+   "id": "morgan-boulevard",
+   "name": "Morgan Boulevard",
+   "lat": 38.89373,
+   "lon": -76.8684
+  },
+  {
+   "id": "mount-vernon-square",
+   "name": "Mount Vernon Square",
+   "lat": 38.90553,
+   "lon": -77.02192
+  },
+  {
+   "id": "navy-yard-ballpark",
+   "name": "Navy Yard–Ballpark",
+   "lat": 38.87648,
+   "lon": -77.00621
+  },
+  {
+   "id": "naylor-road",
+   "name": "Naylor Road",
+   "lat": 38.85113,
+   "lon": -76.95668
+  },
+  {
+   "id": "new-carrollton",
+   "name": "New Carrollton",
+   "lat": 38.94802,
+   "lon": -76.87188
+  },
+  {
+   "id": "noma-gallaudet-u",
+   "name": "NoMa–Gallaudet U",
+   "lat": 38.9067,
+   "lon": -77.00327
+  },
+  {
+   "id": "north-bethesda",
+   "name": "North Bethesda",
+   "lat": 39.04852,
+   "lon": -77.11305
+  },
+  {
+   "id": "pentagon",
+   "name": "Pentagon",
+   "lat": 38.86913,
+   "lon": -77.05405
+  },
+  {
+   "id": "pentagon-city",
+   "name": "Pentagon City",
+   "lat": 38.86283,
+   "lon": -77.05947
+  },
+  {
+   "id": "potomac-avenue",
+   "name": "Potomac Avenue",
+   "lat": 38.88129,
+   "lon": -76.9852
+  },
+  {
+   "id": "potomac-yard",
+   "name": "Potomac Yard",
+   "lat": 38.83324,
+   "lon": -77.04643
+  },
+  {
+   "id": "reston-town-center",
+   "name": "Reston Town Center",
+   "lat": 38.95282,
+   "lon": -77.36056
+  },
+  {
+   "id": "rhode-island-avenue-brentwood",
+   "name": "Rhode Island Avenue–Brentwood",
+   "lat": 38.92085,
+   "lon": -76.99596
+  },
+  {
+   "id": "rockville",
+   "name": "Rockville",
+   "lat": 39.08426,
+   "lon": -77.14618
+  },
+  {
+   "id": "ronald-reagan-washington-national-airport",
+   "name": "Ronald Reagan Washington National Airport",
+   "lat": 38.85349,
+   "lon": -77.04404
+  },
+  {
+   "id": "rosslyn",
+   "name": "Rosslyn",
+   "lat": 38.89607,
+   "lon": -77.07092
+  },
+  {
+   "id": "shady-grove",
+   "name": "Shady Grove",
+   "lat": 39.11991,
+   "lon": -77.16466
+  },
+  {
+   "id": "shaw-howard-university",
+   "name": "Shaw–Howard University",
+   "lat": 38.91348,
+   "lon": -77.02191
+  },
+  {
+   "id": "silver-spring",
+   "name": "Silver Spring",
+   "lat": 38.9937,
+   "lon": -77.03116
+  },
+  {
+   "id": "smithsonian",
+   "name": "Smithsonian",
+   "lat": 38.88845,
+   "lon": -77.02856
+  },
+  {
+   "id": "southern-avenue",
+   "name": "Southern Avenue",
+   "lat": 38.84105,
+   "lon": -76.97509
+  },
+  {
+   "id": "spring-hill",
+   "name": "Spring Hill",
+   "lat": 38.92925,
+   "lon": -77.24193
+  },
+  {
+   "id": "stadium-armory",
+   "name": "Stadium–Armory",
+   "lat": 38.88671,
+   "lon": -76.97714
+  },
+  {
+   "id": "suitland",
+   "name": "Suitland",
+   "lat": 38.84459,
+   "lon": -76.93279
+  },
+  {
+   "id": "takoma",
+   "name": "Takoma",
+   "lat": 38.97594,
+   "lon": -77.01808
+  },
+  {
+   "id": "tenleytown-au",
+   "name": "Tenleytown–AU",
+   "lat": 38.9488,
+   "lon": -77.07955
+  },
+  {
+   "id": "twinbrook",
+   "name": "Twinbrook",
+   "lat": 39.06272,
+   "lon": -77.12125
+  },
+  {
+   "id": "tysons",
+   "name": "Tysons",
+   "lat": 38.92062,
+   "lon": -77.22224
+  },
+  {
+   "id": "u-street",
+   "name": "U Street",
+   "lat": 38.91701,
+   "lon": -77.02746
+  },
+  {
+   "id": "union",
+   "name": "Union",
+   "lat": 38.89777,
+   "lon": -77.00744
+  },
+  {
+   "id": "van-dorn-street",
+   "name": "Van Dorn Street",
+   "lat": 38.7993,
+   "lon": -77.12909
+  },
+  {
+   "id": "van-ness-udc",
+   "name": "Van Ness–UDC",
+   "lat": 38.94388,
+   "lon": -77.06334
+  },
+  {
+   "id": "vienna-fairfax-gmu",
+   "name": "Vienna/Fairfax–GMU",
+   "lat": 38.87764,
+   "lon": -77.2724
+  },
+  {
+   "id": "virginia-square-gmu",
+   "name": "Virginia Square–GMU",
+   "lat": 38.88331,
+   "lon": -77.10334
+  },
+  {
+   "id": "washington-dulles-international-airport",
+   "name": "Washington Dulles International Airport",
+   "lat": 38.95579,
+   "lon": -77.44822
+  },
+  {
+   "id": "waterfront",
+   "name": "Waterfront",
+   "lat": 38.87646,
+   "lon": -77.01745
+  },
+  {
+   "id": "west-falls-church-vt",
+   "name": "West Falls Church–VT",
+   "lat": 38.90087,
+   "lon": -77.18923
+  },
+  {
+   "id": "west-hyattsville",
+   "name": "West Hyattsville",
+   "lat": 38.95523,
+   "lon": -76.96952
+  },
+  {
+   "id": "wheaton",
+   "name": "Wheaton",
+   "lat": 39.03774,
+   "lon": -77.05021
+  },
+  {
+   "id": "wiehle-reston-east",
+   "name": "Wiehle–Reston East",
+   "lat": 38.94772,
+   "lon": -77.34
+  },
+  {
+   "id": "woodley-park",
+   "name": "Woodley Park",
+   "lat": 38.92503,
+   "lon": -77.05236
+  }
+ ]
+}

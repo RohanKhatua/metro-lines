@@ -1,0 +1,669 @@
+{
+ "id": "bengaluru",
+ "city": "Bengaluru",
+ "network": "Namma Metro",
+ "osmBase": "2026-12-04T21:06:18Z",
+ "lines": [
+  {
+   "id": "green",
+   "name": "Green Line",
+   "ref": "Green",
+   "colour": "#009933",
+   "paths": [
+    [
+     "silk-institute",
+     "thalaghattapura",
+     "vajarahalli",
+     "doddakallasandra",
+     "konanakunte-cross",
+     "yelachenahalli",
+     "jaya-prakash-nagar",
+     "banashankari",
+     "rashtreeya-vidyalaya-road",
+     "jayanagar",
+     "south-end-circle",
+     "lalbagh",
+     "national-college",
+     "krishna-rajendra-market",
+     "chickpete",
+     "nadaprabhu-kempegowda-station-majestic",
+     "mantri-square-sampige-road",
+     "srirampura",
+     "mahakavi-kuvempu-road",
+     "rajajinagar",
+     "mahalakshmi",
+     "sandal-soap-factory",
+     "yeshwantpur",
+     "goraguntepalya",
+     "peenya",
+     "peenya-industry",
+     "jalahalli",
+     "dasarahalli",
+     "nagasandra",
+     "manjunathanagara",
+     "chikkabidarakallu",
+     "madavara"
+    ]
+   ]
+  },
+  {
+   "id": "pink",
+   "name": "Pink Line",
+   "ref": "Pink",
+   "colour": "#ff49a7",
+   "paths": [
+    [
+     "suddaguntepalya",
+     "jayadeva-hospital",
+     "n-s-palya",
+     "bilekahalli-iim-b",
+     "hulimavu",
+     "kalena-agrahara"
+    ]
+   ]
+  },
+  {
+   "id": "purple",
+   "name": "Purple Line",
+   "ref": "Purple",
+   "colour": "#8e24aa",
+   "paths": [
+    [
+     "whitefield-kadugodi",
+     "hopefarm-channasandra",
+     "kadugodi-tree-park",
+     "pattandur-agrahara",
+     "sri-sathya-sai-hospital",
+     "nallur-halli",
+     "kundalahalli",
+     "seetharampalya",
+     "hoodi",
+     "garudacharpalya",
+     "singayyanapalya",
+     "krishnarajapura",
+     "benniganahalli",
+     "baiyappanahalli",
+     "swami-vivekananda-road",
+     "indiranagar",
+     "halasuru",
+     "trinity",
+     "mahatma-gandhi-road",
+     "cubbon-park",
+     "dr-b-r-ambedkar-station-vidhana-soudha",
+     "sir-m-visvesvaraya-stn-central-college",
+     "nadaprabhu-kempegowda-station-majestic",
+     "krantivira-sangolli-rayanna-railway",
+     "magadi-road",
+     "sri-balagangadharanatha-swamiji-stn-hosahalli",
+     "vijayanagar",
+     "attiguppe",
+     "deepanjali-nagar",
+     "mysuru-road",
+     "pantharapalya-nayandahalli",
+     "rajarajeshwari-nagar",
+     "jnanabharathi",
+     "pattanagere",
+     "kengeri-bus-terminal",
+     "kengeri",
+     "challaghatta"
+    ]
+   ]
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow Line",
+   "ref": "Yellow",
+   "colour": "#f2c500",
+   "paths": [
+    [
+     "rashtreeya-vidyalaya-road",
+     "ragigudda",
+     "jayadeva-hospital",
+     "btm-layout",
+     "central-silk-board",
+     "bommanahalli",
+     "hongasandra",
+     "kudlu-gate",
+     "singasandra",
+     "hosa-road",
+     "beratena-agrahara",
+     "electronic-city",
+     "infosys-foundation-konappana-agrahara",
+     "huskur-road",
+     "biocon-hebbagodi",
+     "delta-electronics-bommasandra"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "attiguppe",
+   "name": "Attiguppe",
+   "lat": 12.96187,
+   "lon": 77.53357
+  },
+  {
+   "id": "baiyappanahalli",
+   "name": "Baiyappanahalli",
+   "lat": 12.99069,
+   "lon": 77.65238
+  },
+  {
+   "id": "banashankari",
+   "name": "Banashankari",
+   "lat": 12.91522,
+   "lon": 77.5736
+  },
+  {
+   "id": "benniganahalli",
+   "name": "Benniganahalli",
+   "lat": 12.99652,
+   "lon": 77.66847
+  },
+  {
+   "id": "beratena-agrahara",
+   "name": "Beratena Agrahara",
+   "lat": 12.8639,
+   "lon": 77.65789
+  },
+  {
+   "id": "bilekahalli-iim-b",
+   "name": "Bilekahalli IIM-B",
+   "lat": 12.8957,
+   "lon": 77.59959
+  },
+  {
+   "id": "biocon-hebbagodi",
+   "name": "Biocon Hebbagodi",
+   "lat": 12.82902,
+   "lon": 77.68139
+  },
+  {
+   "id": "bommanahalli",
+   "name": "Bommanahalli",
+   "lat": 12.91075,
+   "lon": 77.62641
+  },
+  {
+   "id": "btm-layout",
+   "name": "BTM Layout",
+   "lat": 12.91659,
+   "lon": 77.60813
+  },
+  {
+   "id": "central-silk-board",
+   "name": "Central Silk Board",
+   "lat": 12.91657,
+   "lon": 77.62057
+  },
+  {
+   "id": "challaghatta",
+   "name": "Challaghatta",
+   "lat": 12.89731,
+   "lon": 77.46123
+  },
+  {
+   "id": "chickpete",
+   "name": "Chickpete",
+   "lat": 12.96692,
+   "lon": 77.57455
+  },
+  {
+   "id": "chikkabidarakallu",
+   "name": "Chikkabidarakallu",
+   "lat": 13.05236,
+   "lon": 77.48792
+  },
+  {
+   "id": "cubbon-park",
+   "name": "Cubbon Park",
+   "lat": 12.98094,
+   "lon": 77.59757
+  },
+  {
+   "id": "dasarahalli",
+   "name": "Dasarahalli",
+   "lat": 13.04326,
+   "lon": 77.51255
+  },
+  {
+   "id": "deepanjali-nagar",
+   "name": "Deepanjali Nagar",
+   "lat": 12.95204,
+   "lon": 77.53702
+  },
+  {
+   "id": "delta-electronics-bommasandra",
+   "name": "Delta Electronics Bommasandra",
+   "lat": 12.81942,
+   "lon": 77.68833
+  },
+  {
+   "id": "doddakallasandra",
+   "name": "Doddakallasandra",
+   "lat": 12.88466,
+   "lon": 77.55277
+  },
+  {
+   "id": "dr-b-r-ambedkar-station-vidhana-soudha",
+   "name": "Dr. B. R. Ambedkar Station, Vidhana Soudha",
+   "lat": 12.97848,
+   "lon": 77.59147
+  },
+  {
+   "id": "electronic-city",
+   "name": "Electronic City",
+   "lat": 12.85654,
+   "lon": 77.66349
+  },
+  {
+   "id": "garudacharpalya",
+   "name": "Garudacharpalya",
+   "lat": 12.99343,
+   "lon": 77.7037
+  },
+  {
+   "id": "goraguntepalya",
+   "name": "Goraguntepalya",
+   "lat": 13.02843,
+   "lon": 77.54081
+  },
+  {
+   "id": "halasuru",
+   "name": "Halasuru",
+   "lat": 12.9765,
+   "lon": 77.62669
+  },
+  {
+   "id": "hongasandra",
+   "name": "Hongasandra",
+   "lat": 12.90173,
+   "lon": 77.63197
+  },
+  {
+   "id": "hoodi",
+   "name": "Hoodi",
+   "lat": 12.98884,
+   "lon": 77.71139
+  },
+  {
+   "id": "hopefarm-channasandra",
+   "name": "Hopefarm Channasandra",
+   "lat": 12.98737,
+   "lon": 77.75391
+  },
+  {
+   "id": "hosa-road",
+   "name": "Hosa Road",
+   "lat": 12.87074,
+   "lon": 77.65245
+  },
+  {
+   "id": "hulimavu",
+   "name": "Hulimavu",
+   "lat": 12.88088,
+   "lon": 77.59587
+  },
+  {
+   "id": "huskur-road",
+   "name": "Huskur Road",
+   "lat": 12.83907,
+   "lon": 77.67743
+  },
+  {
+   "id": "indiranagar",
+   "name": "Indiranagar",
+   "lat": 12.97833,
+   "lon": 77.63866
+  },
+  {
+   "id": "infosys-foundation-konappana-agrahara",
+   "name": "Infosys Foundation Konappana Agrahara",
+   "lat": 12.84644,
+   "lon": 77.67119
+  },
+  {
+   "id": "jalahalli",
+   "name": "Jalahalli",
+   "lat": 13.03941,
+   "lon": 77.51974
+  },
+  {
+   "id": "jaya-prakash-nagar",
+   "name": "Jaya Prakash Nagar",
+   "lat": 12.90748,
+   "lon": 77.57313
+  },
+  {
+   "id": "jayadeva-hospital",
+   "name": "Jayadeva Hospital",
+   "lat": 12.91673,
+   "lon": 77.60002
+  },
+  {
+   "id": "jayanagar",
+   "name": "Jayanagar",
+   "lat": 12.92951,
+   "lon": 77.58014
+  },
+  {
+   "id": "jnanabharathi",
+   "name": "Jnanabharathi",
+   "lat": 12.93542,
+   "lon": 77.51217
+  },
+  {
+   "id": "kadugodi-tree-park",
+   "name": "Kadugodi Tree Park",
+   "lat": 12.98564,
+   "lon": 77.74705
+  },
+  {
+   "id": "kalena-agrahara",
+   "name": "Kalena Agrahara",
+   "lat": 12.87158,
+   "lon": 77.59373
+  },
+  {
+   "id": "kengeri",
+   "name": "Kengeri",
+   "lat": 12.90798,
+   "lon": 77.47653
+  },
+  {
+   "id": "kengeri-bus-terminal",
+   "name": "Kengeri Bus Terminal",
+   "lat": 12.91479,
+   "lon": 77.48777
+  },
+  {
+   "id": "konanakunte-cross",
+   "name": "Konanakunte Cross",
+   "lat": 12.88897,
+   "lon": 77.56268
+  },
+  {
+   "id": "krantivira-sangolli-rayanna-railway",
+   "name": "Krantivira Sangolli Rayanna Railway",
+   "lat": 12.97588,
+   "lon": 77.56538
+  },
+  {
+   "id": "krishna-rajendra-market",
+   "name": "Krishna Rajendra Market",
+   "lat": 12.96089,
+   "lon": 77.57466
+  },
+  {
+   "id": "krishnarajapura",
+   "name": "Krishnarajapura",
+   "lat": 12.99991,
+   "lon": 77.67788
+  },
+  {
+   "id": "kudlu-gate",
+   "name": "Kudlu Gate",
+   "lat": 12.88994,
+   "lon": 77.63921
+  },
+  {
+   "id": "kundalahalli",
+   "name": "Kundalahalli",
+   "lat": 12.97758,
+   "lon": 77.71557
+  },
+  {
+   "id": "lalbagh",
+   "name": "Lalbagh",
+   "lat": 12.94653,
+   "lon": 77.58002
+  },
+  {
+   "id": "madavara",
+   "name": "Madavara",
+   "lat": 13.05742,
+   "lon": 77.4728
+  },
+  {
+   "id": "magadi-road",
+   "name": "Magadi Road",
+   "lat": 12.97563,
+   "lon": 77.55536
+  },
+  {
+   "id": "mahakavi-kuvempu-road",
+   "name": "Mahakavi Kuvempu Road",
+   "lat": 12.9985,
+   "lon": 77.55688
+  },
+  {
+   "id": "mahalakshmi",
+   "name": "Mahalakshmi",
+   "lat": 13.00807,
+   "lon": 77.5488
+  },
+  {
+   "id": "mahatma-gandhi-road",
+   "name": "Mahatma Gandhi Road",
+   "lat": 12.97553,
+   "lon": 77.60678
+  },
+  {
+   "id": "manjunathanagara",
+   "name": "Manjunathanagara",
+   "lat": 13.05009,
+   "lon": 77.49445
+  },
+  {
+   "id": "mantri-square-sampige-road",
+   "name": "Mantri Square Sampige Road",
+   "lat": 12.99045,
+   "lon": 77.57073
+  },
+  {
+   "id": "mysuru-road",
+   "name": "Mysuru Road",
+   "lat": 12.94668,
+   "lon": 77.53008
+  },
+  {
+   "id": "n-s-palya",
+   "name": "N S Palya",
+   "lat": 12.90985,
+   "lon": 77.60016
+  },
+  {
+   "id": "nadaprabhu-kempegowda-station-majestic",
+   "name": "Nadaprabhu Kempegowda Station, Majestic",
+   "lat": 12.97561,
+   "lon": 77.57295
+  },
+  {
+   "id": "nagasandra",
+   "name": "Nagasandra",
+   "lat": 13.04796,
+   "lon": 77.50014
+  },
+  {
+   "id": "nallur-halli",
+   "name": "Nallur Halli",
+   "lat": 12.97659,
+   "lon": 77.72485
+  },
+  {
+   "id": "national-college",
+   "name": "National College",
+   "lat": 12.95053,
+   "lon": 77.57369
+  },
+  {
+   "id": "pantharapalya-nayandahalli",
+   "name": "Pantharapalya - Nayandahalli",
+   "lat": 12.94167,
+   "lon": 77.52512
+  },
+  {
+   "id": "pattanagere",
+   "name": "Pattanagere",
+   "lat": 12.9243,
+   "lon": 77.49828
+  },
+  {
+   "id": "pattandur-agrahara",
+   "name": "Pattandur Agrahara",
+   "lat": 12.98762,
+   "lon": 77.7378
+  },
+  {
+   "id": "peenya",
+   "name": "Peenya",
+   "lat": 13.03302,
+   "lon": 77.5332
+  },
+  {
+   "id": "peenya-industry",
+   "name": "Peenya Industry",
+   "lat": 13.03631,
+   "lon": 77.52551
+  },
+  {
+   "id": "ragigudda",
+   "name": "Ragigudda",
+   "lat": 12.91708,
+   "lon": 77.58824
+  },
+  {
+   "id": "rajajinagar",
+   "name": "Rajajinagar",
+   "lat": 13.00053,
+   "lon": 77.54966
+  },
+  {
+   "id": "rajarajeshwari-nagar",
+   "name": "Rajarajeshwari Nagar",
+   "lat": 12.93665,
+   "lon": 77.51966
+  },
+  {
+   "id": "rashtreeya-vidyalaya-road",
+   "name": "Rashtreeya Vidyalaya Road",
+   "lat": 12.9213,
+   "lon": 77.58021
+  },
+  {
+   "id": "sandal-soap-factory",
+   "name": "Sandal Soap Factory",
+   "lat": 13.01472,
+   "lon": 77.55401
+  },
+  {
+   "id": "seetharampalya",
+   "name": "Seetharampalya",
+   "lat": 12.98095,
+   "lon": 77.70875
+  },
+  {
+   "id": "silk-institute",
+   "name": "Silk Institute",
+   "lat": 12.86168,
+   "lon": 77.52993
+  },
+  {
+   "id": "singasandra",
+   "name": "Singasandra",
+   "lat": 12.88081,
+   "lon": 77.64486
+  },
+  {
+   "id": "singayyanapalya",
+   "name": "Singayyanapalya",
+   "lat": 12.99658,
+   "lon": 77.6926
+  },
+  {
+   "id": "sir-m-visvesvaraya-stn-central-college",
+   "name": "Sir M. Visvesvaraya Stn., Central College",
+   "lat": 12.97452,
+   "lon": 77.58422
+  },
+  {
+   "id": "south-end-circle",
+   "name": "South End Circle",
+   "lat": 12.93826,
+   "lon": 77.58006
+  },
+  {
+   "id": "sri-balagangadharanatha-swamiji-stn-hosahalli",
+   "name": "Sri Balagangadharanatha Swamiji Stn., Hosahalli",
+   "lat": 12.9742,
+   "lon": 77.54562
+  },
+  {
+   "id": "sri-sathya-sai-hospital",
+   "name": "Sri Sathya Sai Hospital",
+   "lat": 12.98123,
+   "lon": 77.72758
+  },
+  {
+   "id": "srirampura",
+   "name": "Srirampura",
+   "lat": 12.99652,
+   "lon": 77.56331
+  },
+  {
+   "id": "suddaguntepalya",
+   "name": "Suddaguntepalya",
+   "lat": 12.92944,
+   "lon": 77.60054
+  },
+  {
+   "id": "swami-vivekananda-road",
+   "name": "Swami Vivekananda Road",
+   "lat": 12.98593,
+   "lon": 77.6449
+  },
+  {
+   "id": "thalaghattapura",
+   "name": "Thalaghattapura",
+   "lat": 12.87141,
+   "lon": 77.53839
+  },
+  {
+   "id": "trinity",
+   "name": "Trinity",
+   "lat": 12.97302,
+   "lon": 77.61702
+  },
+  {
+   "id": "vajarahalli",
+   "name": "Vajarahalli",
+   "lat": 12.87753,
+   "lon": 77.54478
+  },
+  {
+   "id": "vijayanagar",
+   "name": "Vijayanagar",
+   "lat": 12.97095,
+   "lon": 77.53741
+  },
+  {
+   "id": "whitefield-kadugodi",
+   "name": "Whitefield (Kadugodi)",
+   "lat": 12.99558,
+   "lon": 77.7579
+  },
+  {
+   "id": "yelachenahalli",
+   "name": "Yelachenahalli",
+   "lat": 12.89605,
+   "lon": 77.57012
+  },
+  {
+   "id": "yeshwantpur",
+   "name": "Yeshwantpur",
+   "lat": 13.02333,
+   "lon": 77.54973
+  }
+ ]
+}

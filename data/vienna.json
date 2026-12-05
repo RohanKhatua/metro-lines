@@ -1,0 +1,764 @@
+{
+ "id": "vienna",
+ "city": "Vienna",
+ "network": "U-Bahn",
+ "osmBase": "2026-12-04T21:11:21Z",
+ "lines": [
+  {
+   "id": "u1",
+   "name": "U1",
+   "ref": "U1",
+   "colour": "#e3000f",
+   "paths": [
+    [
+     "oberlaa",
+     "neulaa",
+     "alaudagasse",
+     "altes-landgut",
+     "troststra-e",
+     "reumannplatz",
+     "keplerplatz",
+     "sudtiroler-platz-hauptbahnhof",
+     "taubstummengasse",
+     "karlsplatz",
+     "stephansplatz",
+     "schwedenplatz",
+     "nestroyplatz",
+     "praterstern",
+     "vorgartenstra-e",
+     "donauinsel",
+     "kaisermuhlen-vic",
+     "alte-donau",
+     "kagran",
+     "kagraner-platz",
+     "rennbahnweg",
+     "aderklaaer-stra-e",
+     "gro-feldsiedlung",
+     "leopoldau"
+    ]
+   ]
+  },
+  {
+   "id": "u2",
+   "name": "U2",
+   "ref": "U2",
+   "colour": "#a862a4",
+   "paths": [
+    [
+     "karlsplatz",
+     "museumsquartier",
+     "volkstheater",
+     "rathaus",
+     "schottentor",
+     "schottenring",
+     "taborstra-e",
+     "praterstern",
+     "messe-prater",
+     "krieau",
+     "stadion",
+     "donaumarina",
+     "donaustadtbrucke",
+     "stadlau",
+     "hardeggasse",
+     "donauspital",
+     "aspernstra-e",
+     "lina-loos-platz",
+     "hausfeldstra-e",
+     "aspern-nord",
+     "seestadt"
+    ]
+   ]
+  },
+  {
+   "id": "u3",
+   "name": "U3",
+   "ref": "U3",
+   "colour": "#ef7c00",
+   "paths": [
+    [
+     "ottakring",
+     "kendlerstra-e",
+     "hutteldorfer-stra-e",
+     "johnstra-e",
+     "schweglerstra-e",
+     "westbahnhof",
+     "zieglergasse",
+     "neubaugasse",
+     "volkstheater",
+     "herrengasse",
+     "stephansplatz",
+     "stubentor",
+     "landstra-e",
+     "rochusgasse",
+     "kardinal-nagl-platz",
+     "schlachthausgasse",
+     "erdberg",
+     "gasometer",
+     "zippererstra-e",
+     "enkplatz",
+     "simmering"
+    ]
+   ]
+  },
+  {
+   "id": "u4",
+   "name": "U4",
+   "ref": "U4",
+   "colour": "#319f49",
+   "paths": [
+    [
+     "hutteldorf",
+     "ober-st-veit",
+     "unter-st-veit",
+     "braunschweiggasse",
+     "hietzing",
+     "schonbrunn",
+     "meidling-hauptstra-e",
+     "langenfeldgasse",
+     "margaretengurtel",
+     "pilgramgasse",
+     "kettenbruckengasse",
+     "karlsplatz",
+     "stadtpark",
+     "landstra-e",
+     "schwedenplatz",
+     "schottenring",
+     "ro-auer-lande",
+     "friedensbrucke",
+     "spittelau",
+     "heiligenstadt"
+    ]
+   ]
+  },
+  {
+   "id": "u6",
+   "name": "U6",
+   "ref": "U6",
+   "colour": "#9d6830",
+   "paths": [
+    [
+     "siebenhirten",
+     "perfektastra-e",
+     "erlaaer-stra-e",
+     "alterlaa",
+     "am-schopfwerk",
+     "tscherttegasse",
+     "meidling",
+     "niederhofstra-e",
+     "langenfeldgasse",
+     "gumpendorfer-stra-e",
+     "westbahnhof",
+     "burggasse-stadthalle",
+     "thaliastra-e",
+     "josefstadter-stra-e",
+     "alser-stra-e",
+     "michelbeuern-akh",
+     "wahringer-stra-e-volksoper",
+     "nu-dorfer-stra-e",
+     "spittelau",
+     "jagerstra-e",
+     "dresdner-stra-e",
+     "handelskai",
+     "neue-donau",
+     "floridsdorf"
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "aderklaaer-stra-e",
+   "name": "Aderklaaer Straße",
+   "lat": 48.26343,
+   "lon": 16.45163
+  },
+  {
+   "id": "alaudagasse",
+   "name": "Alaudagasse",
+   "lat": 48.15377,
+   "lon": 16.38235
+  },
+  {
+   "id": "alser-stra-e",
+   "name": "Alser Straße",
+   "lat": 48.2168,
+   "lon": 16.34183
+  },
+  {
+   "id": "alte-donau",
+   "name": "Alte Donau",
+   "lat": 48.23827,
+   "lon": 16.42477
+  },
+  {
+   "id": "alterlaa",
+   "name": "Alterlaa",
+   "lat": 48.1505,
+   "lon": 16.31684
+  },
+  {
+   "id": "altes-landgut",
+   "name": "Altes Landgut",
+   "lat": 48.1623,
+   "lon": 16.38324
+  },
+  {
+   "id": "am-schopfwerk",
+   "name": "Am Schöpfwerk",
+   "lat": 48.16068,
+   "lon": 16.32421
+  },
+  {
+   "id": "aspern-nord",
+   "name": "Aspern Nord",
+   "lat": 48.2345,
+   "lon": 16.50449
+  },
+  {
+   "id": "aspernstra-e",
+   "name": "Aspernstraße",
+   "lat": 48.22257,
+   "lon": 16.47491
+  },
+  {
+   "id": "braunschweiggasse",
+   "name": "Braunschweiggasse",
+   "lat": 48.18941,
+   "lon": 16.29582
+  },
+  {
+   "id": "burggasse-stadthalle",
+   "name": "Burggasse-Stadthalle",
+   "lat": 48.20329,
+   "lon": 16.33721
+  },
+  {
+   "id": "donauinsel",
+   "name": "Donauinsel",
+   "lat": 48.22921,
+   "lon": 16.41139
+  },
+  {
+   "id": "donaumarina",
+   "name": "Donaumarina",
+   "lat": 48.20638,
+   "lon": 16.43146
+  },
+  {
+   "id": "donauspital",
+   "name": "Donauspital",
+   "lat": 48.21942,
+   "lon": 16.46665
+  },
+  {
+   "id": "donaustadtbrucke",
+   "name": "Donaustadtbrücke",
+   "lat": 48.2118,
+   "lon": 16.44016
+  },
+  {
+   "id": "dresdner-stra-e",
+   "name": "Dresdner Straße",
+   "lat": 48.23724,
+   "lon": 16.38011
+  },
+  {
+   "id": "enkplatz",
+   "name": "Enkplatz",
+   "lat": 48.17473,
+   "lon": 16.41475
+  },
+  {
+   "id": "erdberg",
+   "name": "Erdberg",
+   "lat": 48.19144,
+   "lon": 16.41413
+  },
+  {
+   "id": "erlaaer-stra-e",
+   "name": "Erlaaer Straße",
+   "lat": 48.14199,
+   "lon": 16.31653
+  },
+  {
+   "id": "floridsdorf",
+   "name": "Floridsdorf",
+   "lat": 48.25622,
+   "lon": 16.40045
+  },
+  {
+   "id": "friedensbrucke",
+   "name": "Friedensbrücke",
+   "lat": 48.22784,
+   "lon": 16.36398
+  },
+  {
+   "id": "gasometer",
+   "name": "Gasometer",
+   "lat": 48.18489,
+   "lon": 16.41726
+  },
+  {
+   "id": "gro-feldsiedlung",
+   "name": "Großfeldsiedlung",
+   "lat": 48.2711,
+   "lon": 16.44786
+  },
+  {
+   "id": "gumpendorfer-stra-e",
+   "name": "Gumpendorfer Straße",
+   "lat": 48.19074,
+   "lon": 16.33755
+  },
+  {
+   "id": "handelskai",
+   "name": "Handelskai",
+   "lat": 48.24185,
+   "lon": 16.38566
+  },
+  {
+   "id": "hardeggasse",
+   "name": "Hardeggasse",
+   "lat": 48.2209,
+   "lon": 16.45775
+  },
+  {
+   "id": "hausfeldstra-e",
+   "name": "Hausfeldstraße",
+   "lat": 48.23341,
+   "lon": 16.48563
+  },
+  {
+   "id": "heiligenstadt",
+   "name": "Heiligenstadt",
+   "lat": 48.24815,
+   "lon": 16.3656
+  },
+  {
+   "id": "herrengasse",
+   "name": "Herrengasse",
+   "lat": 48.20932,
+   "lon": 16.3651
+  },
+  {
+   "id": "hietzing",
+   "name": "Hietzing",
+   "lat": 48.18758,
+   "lon": 16.30458
+  },
+  {
+   "id": "hutteldorf",
+   "name": "Hütteldorf",
+   "lat": 48.19697,
+   "lon": 16.26084
+  },
+  {
+   "id": "hutteldorfer-stra-e",
+   "name": "Hütteldorfer Straße",
+   "lat": 48.20009,
+   "lon": 16.31104
+  },
+  {
+   "id": "jagerstra-e",
+   "name": "Jägerstraße",
+   "lat": 48.23522,
+   "lon": 16.36868
+  },
+  {
+   "id": "johnstra-e",
+   "name": "Johnstraße",
+   "lat": 48.19763,
+   "lon": 16.32025
+  },
+  {
+   "id": "josefstadter-stra-e",
+   "name": "Josefstädter Straße",
+   "lat": 48.21147,
+   "lon": 16.33916
+  },
+  {
+   "id": "kagran",
+   "name": "Kagran",
+   "lat": 48.24299,
+   "lon": 16.43291
+  },
+  {
+   "id": "kagraner-platz",
+   "name": "Kagraner Platz",
+   "lat": 48.25025,
+   "lon": 16.44327
+  },
+  {
+   "id": "kaisermuhlen-vic",
+   "name": "Kaisermühlen - VIC",
+   "lat": 48.23285,
+   "lon": 16.41647
+  },
+  {
+   "id": "kardinal-nagl-platz",
+   "name": "Kardinal-Nagl-Platz",
+   "lat": 48.1976,
+   "lon": 16.39986
+  },
+  {
+   "id": "karlsplatz",
+   "name": "Karlsplatz",
+   "lat": 48.20098,
+   "lon": 16.36928
+  },
+  {
+   "id": "kendlerstra-e",
+   "name": "Kendlerstraße",
+   "lat": 48.20457,
+   "lon": 16.30914
+  },
+  {
+   "id": "keplerplatz",
+   "name": "Keplerplatz",
+   "lat": 48.17935,
+   "lon": 16.37612
+  },
+  {
+   "id": "kettenbruckengasse",
+   "name": "Kettenbrückengasse",
+   "lat": 48.19663,
+   "lon": 16.35806
+  },
+  {
+   "id": "krieau",
+   "name": "Krieau",
+   "lat": 48.21469,
+   "lon": 16.41374
+  },
+  {
+   "id": "landstra-e",
+   "name": "Landstraße",
+   "lat": 48.20634,
+   "lon": 16.38526
+  },
+  {
+   "id": "langenfeldgasse",
+   "name": "Längenfeldgasse",
+   "lat": 48.18487,
+   "lon": 16.33501
+  },
+  {
+   "id": "leopoldau",
+   "name": "Leopoldau",
+   "lat": 48.27759,
+   "lon": 16.45212
+  },
+  {
+   "id": "lina-loos-platz",
+   "name": "Lina-Loos-Platz",
+   "lat": 48.22844,
+   "lon": 16.47857
+  },
+  {
+   "id": "margaretengurtel",
+   "name": "Margaretengürtel",
+   "lat": 48.18849,
+   "lon": 16.34303
+  },
+  {
+   "id": "meidling",
+   "name": "Meidling",
+   "lat": 48.17353,
+   "lon": 16.33142
+  },
+  {
+   "id": "meidling-hauptstra-e",
+   "name": "Meidling Hauptstraße",
+   "lat": 48.18364,
+   "lon": 16.32792
+  },
+  {
+   "id": "messe-prater",
+   "name": "Messe-Prater",
+   "lat": 48.21778,
+   "lon": 16.40494
+  },
+  {
+   "id": "michelbeuern-akh",
+   "name": "Michelbeuern-AKH",
+   "lat": 48.22124,
+   "lon": 16.34424
+  },
+  {
+   "id": "museumsquartier",
+   "name": "Museumsquartier",
+   "lat": 48.20271,
+   "lon": 16.36122
+  },
+  {
+   "id": "nestroyplatz",
+   "name": "Nestroyplatz",
+   "lat": 48.21525,
+   "lon": 16.38546
+  },
+  {
+   "id": "neubaugasse",
+   "name": "Neubaugasse",
+   "lat": 48.19923,
+   "lon": 16.35258
+  },
+  {
+   "id": "neue-donau",
+   "name": "Neue Donau",
+   "lat": 48.2463,
+   "lon": 16.39471
+  },
+  {
+   "id": "neulaa",
+   "name": "Neulaa",
+   "lat": 48.14577,
+   "lon": 16.38561
+  },
+  {
+   "id": "niederhofstra-e",
+   "name": "Niederhofstraße",
+   "lat": 48.18077,
+   "lon": 16.33115
+  },
+  {
+   "id": "nu-dorfer-stra-e",
+   "name": "Nußdorfer Straße",
+   "lat": 48.23133,
+   "lon": 16.35245
+  },
+  {
+   "id": "ober-st-veit",
+   "name": "Ober St. Veit",
+   "lat": 48.19224,
+   "lon": 16.27616
+  },
+  {
+   "id": "oberlaa",
+   "name": "Oberlaa",
+   "lat": 48.14232,
+   "lon": 16.39988
+  },
+  {
+   "id": "ottakring",
+   "name": "Ottakring",
+   "lat": 48.21099,
+   "lon": 16.31134
+  },
+  {
+   "id": "perfektastra-e",
+   "name": "Perfektastraße",
+   "lat": 48.13662,
+   "lon": 16.31325
+  },
+  {
+   "id": "pilgramgasse",
+   "name": "Pilgramgasse",
+   "lat": 48.19213,
+   "lon": 16.35428
+  },
+  {
+   "id": "praterstern",
+   "name": "Praterstern",
+   "lat": 48.21913,
+   "lon": 16.39344
+  },
+  {
+   "id": "rathaus",
+   "name": "Rathaus",
+   "lat": 48.21032,
+   "lon": 16.35545
+  },
+  {
+   "id": "rennbahnweg",
+   "name": "Rennbahnweg",
+   "lat": 48.2576,
+   "lon": 16.44965
+  },
+  {
+   "id": "reumannplatz",
+   "name": "Reumannplatz",
+   "lat": 48.17496,
+   "lon": 16.3779
+  },
+  {
+   "id": "ro-auer-lande",
+   "name": "Roßauer Lände",
+   "lat": 48.22234,
+   "lon": 16.36757
+  },
+  {
+   "id": "rochusgasse",
+   "name": "Rochusgasse",
+   "lat": 48.20209,
+   "lon": 16.39226
+  },
+  {
+   "id": "schlachthausgasse",
+   "name": "Schlachthausgasse",
+   "lat": 48.19448,
+   "lon": 16.4066
+  },
+  {
+   "id": "schonbrunn",
+   "name": "Schönbrunn",
+   "lat": 48.18605,
+   "lon": 16.31894
+  },
+  {
+   "id": "schottenring",
+   "name": "Schottenring",
+   "lat": 48.21699,
+   "lon": 16.3722
+  },
+  {
+   "id": "schottentor",
+   "name": "Schottentor",
+   "lat": 48.21511,
+   "lon": 16.36303
+  },
+  {
+   "id": "schwedenplatz",
+   "name": "Schwedenplatz",
+   "lat": 48.21175,
+   "lon": 16.37814
+  },
+  {
+   "id": "schweglerstra-e",
+   "name": "Schweglerstraße",
+   "lat": 48.19769,
+   "lon": 16.32863
+  },
+  {
+   "id": "seestadt",
+   "name": "Seestadt",
+   "lat": 48.22627,
+   "lon": 16.50841
+  },
+  {
+   "id": "siebenhirten",
+   "name": "Siebenhirten",
+   "lat": 48.1305,
+   "lon": 16.30984
+  },
+  {
+   "id": "simmering",
+   "name": "Simmering",
+   "lat": 48.16978,
+   "lon": 16.42053
+  },
+  {
+   "id": "spittelau",
+   "name": "Spittelau",
+   "lat": 48.23519,
+   "lon": 16.35834
+  },
+  {
+   "id": "stadion",
+   "name": "Stadion",
+   "lat": 48.21049,
+   "lon": 16.42051
+  },
+  {
+   "id": "stadlau",
+   "name": "Stadlau",
+   "lat": 48.21977,
+   "lon": 16.44956
+  },
+  {
+   "id": "stadtpark",
+   "name": "Stadtpark",
+   "lat": 48.20289,
+   "lon": 16.37972
+  },
+  {
+   "id": "stephansplatz",
+   "name": "Stephansplatz",
+   "lat": 48.20823,
+   "lon": 16.37182
+  },
+  {
+   "id": "stubentor",
+   "name": "Stubentor",
+   "lat": 48.20694,
+   "lon": 16.3792
+  },
+  {
+   "id": "sudtiroler-platz-hauptbahnhof",
+   "name": "Südtiroler Platz-Hauptbahnhof",
+   "lat": 48.1871,
+   "lon": 16.37345
+  },
+  {
+   "id": "taborstra-e",
+   "name": "Taborstraße",
+   "lat": 48.21922,
+   "lon": 16.38132
+  },
+  {
+   "id": "taubstummengasse",
+   "name": "Taubstummengasse",
+   "lat": 48.19365,
+   "lon": 16.37044
+  },
+  {
+   "id": "thaliastra-e",
+   "name": "Thaliastraße",
+   "lat": 48.2078,
+   "lon": 16.33801
+  },
+  {
+   "id": "troststra-e",
+   "name": "Troststraße",
+   "lat": 48.16902,
+   "lon": 16.38028
+  },
+  {
+   "id": "tscherttegasse",
+   "name": "Tscherttegasse",
+   "lat": 48.16498,
+   "lon": 16.32779
+  },
+  {
+   "id": "unter-st-veit",
+   "name": "Unter St. Veit",
+   "lat": 48.19112,
+   "lon": 16.28599
+  },
+  {
+   "id": "volkstheater",
+   "name": "Volkstheater",
+   "lat": 48.20542,
+   "lon": 16.35845
+  },
+  {
+   "id": "vorgartenstra-e",
+   "name": "Vorgartenstraße",
+   "lat": 48.22362,
+   "lon": 16.40105
+  },
+  {
+   "id": "wahringer-stra-e-volksoper",
+   "name": "Währinger Straße-Volksoper",
+   "lat": 48.22559,
+   "lon": 16.34951
+  },
+  {
+   "id": "westbahnhof",
+   "name": "Westbahnhof",
+   "lat": 48.19631,
+   "lon": 16.3388
+  },
+  {
+   "id": "zieglergasse",
+   "name": "Zieglergasse",
+   "lat": 48.19712,
+   "lon": 16.3463
+  },
+  {
+   "id": "zippererstra-e",
+   "name": "Zippererstraße",
+   "lat": 48.18025,
+   "lon": 16.41196
+  }
+ ]
+}
