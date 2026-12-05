@@ -191,6 +191,30 @@ describe('labels', () => {
   });
 });
 
+describe('label hiding', () => {
+  it('hides lower-priority labels that would collide, never for an essential one beside a station', () => {
+    // Stations 10 px apart: far too close for every label to fit.
+    const at = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 100 + i * 10, y: 100 }));
+    const labels = placeLabels(
+      at.map((p, i) => ({
+        id: String(i),
+        name: `Station number ${i}`,
+        at: p,
+        radius: 4,
+        priority: i === 0 ? 100 : 0,
+        essential: i === 0,
+        neighbours: [],
+      })),
+      { fontSize: 11, lineHeight: 13, measure: approxMeasure(11), lines: [at], lineHalfWidth: 3, hideCollisions: true },
+    );
+    const shown = labels.filter((l) => !l.hidden);
+    expect(labels.find((l) => l.id === '0')!.hidden).toBe(false);
+    expect(shown.length).toBeLessThan(labels.length);
+    for (let i = 0; i < shown.length; i++)
+      for (let j = i + 1; j < shown.length; j++) expect(rectsOverlap(shown[i].box, shown[j].box)).toBe(false);
+  });
+});
+
 describe('real networks', () => {
   const dir = new URL('../../data/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));

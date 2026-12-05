@@ -61,6 +61,10 @@ tests. It runs in a Web Worker in the browser (well under a second for Delhi's
    interchanges first, each label tries eight positions (and a two-line
    version of a long name) and takes the one that covers the fewest lines,
    stations and other labels, preferring the same side as its neighbours.
+   Lines, rings and text are drawn at a fixed size in screen pixels, and
+   labels are re-placed at each zoom step: zoomed out, a label that would hit
+   another label is hidden, keeping junctions and termini first and then
+   stations spread evenly along each run; zooming in shows them all.
 
 The morph interpolates each station between its two positions and redraws the
 bundles at every frame.
