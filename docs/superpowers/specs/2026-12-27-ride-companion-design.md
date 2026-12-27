@@ -1,6 +1,6 @@
 # Ride companion: design
 
-Status: waiting for Rohan's approval.
+Status: approved by Rohan on 2026-12-27, for Bengaluru only.
 
 ## Why
 
@@ -15,7 +15,8 @@ and on the website; one codebase for the website and a phone app.
 
 ## Goals
 
-- Plan a trip between any two connected stations, in all ten cities.
+- Plan a trip between any two Bengaluru stations. The other nine cities stay as
+  maps, unchanged.
 - One stop before each change and before the destination, tell the rider. In
   the app this works with the phone locked; on the website, with the page open.
 - Work without a connection.
@@ -69,7 +70,7 @@ stop: Majestic. Change to the Green Line toward Silk Institute." Once per
 change or destination. On the website it is a banner and sound, plus vibration
 where supported; in the app, a system notification.
 
-**Passport.** Stations stamped out of the total, by city and line. Stamped
+**Passport.** Stations stamped out of 88, by line. Stamped
 stations are also marked on the map while the passport is open.
 
 **Dark mode** follows the system setting. Offline and app views use the site's
@@ -78,19 +79,8 @@ existing type and black-and-white style.
 ## Rules
 
 **Routes.** Fewest estimated minutes, with a penalty of about 5 minutes per
-change so a slightly faster trip with more changes doesn't win. A line's
-branches are separate services: moving between them counts as a change unless
-one path covers both stations. Copenhagen's circle line wraps around.
-
-**Walking links.** Some interchanges are separate stations in the data. A
-hand-checked list joins them, shown as a walk: New Delhi and its Airport
-Express terminal; Andheri (West) and D. N. Nagar; Gundavali and Western Express
-Highway; Farragut North and Farragut West; Bencoolen and Bras Basah. They are
-not guessed from distance.
-
-**No route.** Kolkata's data has three separate networks. Mumbai's has three,
-and the walking links join two of them. Between unconnected stations, say "No
-metro route between these stations".
+change so a slightly faster trip with more changes doesn't win.
+Bengaluru's four lines have no branches or loops and all 88 stations connect.
 
 **Time estimates.** From distance between stations plus a fixed stop time.
 Always shown as "about". Check them against a few known trips; Baiyappanahalli
@@ -111,7 +101,8 @@ to Cubbon Park should be near 14 minutes.
 destination; for a one-stop leg, on leaving. In the app a notification is also
 always booked with the phone for the estimated time and rebooked at each
 update, so a tunnel or a paused app can't silence it. Both share one id, so the
-rider gets one alert. A nudge based on the estimate says "Estimated".
+rider gets one alert. A nudge based on the estimate says "Estimated". If a
+later reading shows an estimated nudge came too early, it is armed again.
 
 **Stamps.** A station is stamped once the ride passes it by GPS or
 confirmation. Stations passed only by estimate are stamped when a later
@@ -143,9 +134,9 @@ Rohan's decision: one codebase, with a Capacitor app. The rest are my calls.
   about Capacitor.
 - New screens are their own components, not more code in `App.tsx`.
 - The map's fixed colours become variables so dark mode reaches them.
-- Website offline: a service worker keeps the app shell, plus city files once
-  opened. The font is served from the site instead of Google.
-- App: built files and all ten cities are inside it. Capacitor 9,
+- Website offline: a service worker keeps the app and Bengaluru, plus other
+  cities once opened. The font is served from the site instead of Google.
+- App: the built site is inside it, so it needs no connection. Capacitor 9,
   `@capacitor-community/background-geolocation` 2,
   `@capacitor/local-notifications`. App id `dev.rohankhatua.metro`.
   `ios/` and `android/` are committed; signing files are not.
@@ -158,8 +149,8 @@ Rohan's decision: one codebase, with a Capacitor app. The rest are my calls.
 
 ## Checks
 
-- Tests: routes in all ten cities, including branches, the circle line, walking
-  links and "no route"; replayed rides with a clean signal, a tunnel, a stray
+- Tests: routes between every pair of Bengaluru stations, with known trips
+  checked by hand; replayed rides with a clean signal, a tunnel, a stray
   reading, a missed start, a correction and a one-stop leg; exactly one nudge
   per change or destination.
 - Existing lint, type-check, tests and build.
