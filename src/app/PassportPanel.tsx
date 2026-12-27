@@ -17,7 +17,7 @@ export function PassportPanel({ city, passport, onClose }: { city: City; passpor
           ×
         </button>
       </div>
-      <p className="hint">{p.done ? 'Stamped stations are filled in on the map.' : 'Ride through a station to stamp it.'} Kept on this device only.</p>
+      <p className="hint">{p.done ? 'Stamped stations are filled in on the map.' : 'Ride through a station to stamp it.'} Saved on this device; Metro Lines never uploads it.</p>
       {city.lines.map((l, i) => (
         <details key={l.id}>
           <summary>

@@ -161,8 +161,12 @@ reading later shows an *estimated* nudge was early, it is armed again.
 | iPhone app | notification | location mode keeps the app running; the booked nudge is the fallback |
 | Android app | notification | foreground service keeps it running; the booked nudge is the fallback |
 
-Android delivers exact times only with `SCHEDULE_EXACT_ALARM`, which the rider
-may refuse. Then the booking is inexact and the live nudge does the work.
+Android holds a booked notification for minutes unless the app may use exact
+alarms. From Android 13 the app declares `USE_EXACT_ALARM`, granted on install
+and meant for apps that depend on exact times (Google Play reviews its use). On
+Android 12 exact times are off until the rider allows "Alarms & reminders" in
+settings; without that, a nudge can be minutes late when there is no signal and
+the phone is locked, because Android slows the paused app down.
 
 ## A7. Storage and privacy
 
@@ -305,9 +309,9 @@ function parsePassport(raw: string | null): Passport;
 
 **Files:** Create `src/platform/native.ts`, `capacitor.config.ts`, `ios/`, `android/`; modify `package.json`, `README.md`
 
-- [ ] App id `dev.rohankhatua.metro`, `webDir: dist`, `android.useLegacyBridge: true` (without it Android stops readings after 5 minutes in the background).
-- [ ] iOS: `UIBackgroundModes: location` and the two location messages. Android: notification and exact-alarm permissions.
-- [ ] `book` cancels then schedules by id; `fire` stays quiet if that id's booked time has passed.
-- [ ] Simulated ride with the screen locked in both simulators; confirm one nudge. Commit, push, open the pull request.
+- [x] App id `dev.rohankhatua.metro`, `webDir: dist`, `android.useLegacyBridge: true` (without it Android stops readings after 5 minutes in the background).
+- [x] iOS: `UIBackgroundModes: location` and the two location messages. Android: notification and exact-alarm permissions.
+- [x] `book` cancels then schedules by id; `fire` stays quiet if that id's booked time has passed.
+- [x] Simulated ride with the screen locked in both simulators; confirm one nudge. Commit, push, open the pull request.
 
 **Left for Rohan:** sign in to Xcode to install on an iPhone, and one real ride with the phone locked.

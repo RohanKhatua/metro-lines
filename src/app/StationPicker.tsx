@@ -14,6 +14,8 @@ export function StationPicker({ city, title, onPick, onClose }: Props) {
   const [note, setNote] = useState('');
   useEffect(() => {
     if (!ref.current?.open) ref.current?.showModal();
+    // Ready to type with a keyboard; on a phone, leave the list in view instead.
+    if (matchMedia('(pointer: fine)').matches) ref.current?.querySelector('input')?.focus();
   }, []);
 
   const stations = useMemo(
@@ -48,7 +50,6 @@ export function StationPicker({ city, title, onPick, onClose }: Props) {
         </div>
         <input
           type="search"
-          autoFocus
           placeholder="Search stations"
           aria-label="Search stations"
           value={query}

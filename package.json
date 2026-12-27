@@ -11,14 +11,22 @@
     "type-check": "tsc -b",
     "test": "vitest run",
     "fetch-city": "bun scripts/fetch-city.ts",
+    "app": "vite build && cap sync",
     "deploy": "tsc -b && vite build && wrangler deploy"
   },
   "dependencies": {
+    "@capacitor-community/background-geolocation": "2.0.1",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/preferences": "9.0.3",
     "@fontsource-variable/mona-sans": "6.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "9.2.1",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
