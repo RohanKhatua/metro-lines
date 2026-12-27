@@ -87,7 +87,8 @@ TypeScript with tests that replay whole rides:
 
 Location is used only during a ride or to find the nearest station. It never
 leaves the device and coordinates are never saved. A browser can't follow you
-with the phone locked, so the page has to stay open during a ride.
+with the phone locked, so the page has to stay open during a ride; the phone
+app can.
 
 [Architecture and plan](docs/superpowers/plans/2026-12-27-ride-companion.md) ·
 [design](docs/superpowers/specs/2026-12-27-ride-companion-design.md)
@@ -133,6 +134,25 @@ bun run test        # vitest
 bun run lint && bun run type-check
 bun run build
 ```
+
+### The phone app
+
+The same code in [Capacitor](https://capacitorjs.com), in [`ios/`](ios) and
+[`android/`](android). [`native.ts`](src/platform/native.ts) follows the ride
+with the phone locked and books each nudge with the phone, so it is shown even
+if the app is paused. The app keeps its own passport, separate from the
+website's.
+
+`bun run app` builds the site and copies it into both projects. Run it after
+every change, and before opening either project for the first time. It needs
+Node 24 or newer.
+
+- **iPhone:** open `ios/App/App.xcodeproj` in Xcode, choose your team under
+  *Signing & Capabilities*, plug in the phone and press Run. With a free Apple
+  ID the app stops opening after 7 days; press Run again to renew it.
+- **Android:** open `android/` in Android Studio and press Run, or
+  `cd android && ./gradlew assembleDebug` (JDK 21 or newer) and install
+  `app/build/outputs/apk/debug/app-debug.apk`.
 
 Every push to `main` deploys to Cloudflare Workers (static assets, no Worker
 script) through `.github/workflows/deploy.yml`.
