@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Metro Lines</string>
+    <string name="title_activity_main">Metro Lines</string>
+    <string name="package_name">dev.rohankhatua.metro</string>
+    <string name="custom_url_scheme">dev.rohankhatua.metro</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">Ride in progress</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_nudge</string>
+    <string name="capacitor_background_geolocation_notification_color">#8E2C9A</string>
+</resources>
