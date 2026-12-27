@@ -1,6 +1,6 @@
 # Ride Companion Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Plan a Namma Metro trip, follow the ride, and get a nudge one stop early, on metro.rohankhatua.dev and in an iPhone/Android app with the phone locked.
 
@@ -19,7 +19,7 @@
 ```mermaid
 flowchart TB
   subgraph build["One codebase, one Vite build"]
-    UI["React UI<br/>App, TripPanel, RidePanel, PassportDialog"]
+    UI["React UI<br/>App, TripPanel, RidePanel, PassportPanel"]
     HOOK["useRide / usePassport<br/>feeds events in, performs effects"]
     CORE["src/trip: pure logic<br/>route.ts, tracker.ts, passport.ts"]
     MAP["src/schematic + MetroMap<br/>existing map engine"]
@@ -74,7 +74,7 @@ src/platform/
 src/app/
   useRide.ts         events in, effects out, saved after every change
   usePassport.ts
-  TripPanel.tsx  RidePanel.tsx  StationPicker.tsx  PassportDialog.tsx
+  TripPanel.tsx  RidePanel.tsx  StationPicker.tsx  PassportPanel.tsx
 ```
 
 Imports go one way: `app → platform`, `app → trip`. `trip` imports only
@@ -177,8 +177,8 @@ is dropped. Saved values carry `v: 1`; anything unreadable is ignored.
 
 ## A8. Offline
 
-The service worker precaches the app, font and Bengaluru, and caches other
-cities when opened. Updates wait for the next visit, never mid-ride. It is not
+The service worker precaches the app, the font and all ten cities (about
+460 KB in total, under 100 KB of it city data). Updates wait for the next visit, never mid-ride. It is not
 registered inside the app, whose files are already on the phone.
 
 ## A9. When things go wrong
@@ -211,7 +211,7 @@ registered inside the app, whose files are already on the phone.
 ## Review Focus
 
 1. Ride started underground with no GPS: no nudge is possible until "Train has left", and the panel must say so. (Task 2, Task 4)
-2. Phone's app paused past the booked time, then resumed: no second alert. (Task 2)
+2. Phone's app paused past the booked time, then resumed: no second alert. (Task 6: the platform knows what the phone already showed)
 3. Page reloaded mid-ride, or a corrupt saved ride: resumes at the right place, or starts clean. (Task 3)
 4. From and To the same, or an unknown station in a shared link: no crash, fields stay editable. (Task 1, Task 4)
 5. One-stop leg after a change: the nudge comes on leaving, not before boarding. (Task 2)
@@ -233,8 +233,8 @@ function metresBetween(a: LatLon, b: LatLon): number;
 ```
 `s`/`m` are cumulative arrival time and distance; `changeS` is time spent changing there.
 
-- [ ] Tests: Baiyappanahalli → Cubbon Park is one leg, 6 stops, "Challaghatta", 12–16 min; Whitefield → Bommasandra uses Purple, Green, Yellow; all 88 × 87 pairs return a trip whose legs join up, reverse time equal; same or unknown station returns `null`.
-- [ ] See them fail, implement A4, see them pass, commit.
+- [x] Tests: Baiyappanahalli → Cubbon Park is one leg, 6 stops, "Challaghatta", 12–16 min; Whitefield → Bommasandra uses Purple, Green, Yellow; all 88 × 87 pairs return a trip whose legs join up, reverse time equal; same or unknown station returns `null`.
+- [x] See them fail, implement A4, see them pass, commit.
 
 ### Task 2: Ride tracker
 
@@ -256,8 +256,8 @@ function secondsLeft(ride: Ride, now: number): number;
 function reached(ride: Ride): string[]; // station ids for the passport
 ```
 
-- [ ] Tests, replaying rides: clean signal nudges once, at Mahatma Gandhi Road; tunnel gives an estimated nudge near the due time; stray reading ignored, two agreeing readings accepted; no clock before leaving, and `bookings` empty; walking doesn't start it; confirm moves back and re-arms; one-stop leg; change text names line and direction; off route; tick long after a booking doesn't fire again; ends an hour after expected arrival; estimates never arrive or stamp.
-- [ ] See them fail, implement A5/A6, see them pass, commit.
+- [x] Tests, replaying rides: clean signal nudges once, at Mahatma Gandhi Road; tunnel gives an estimated nudge near the due time; stray reading ignored, two agreeing readings accepted; no clock before leaving, and `bookings` empty; walking doesn't start it; confirm moves back and re-arms; one-stop leg; change text names line and direction; off route; ends an hour after expected arrival; estimates never arrive or stamp.
+- [x] See them fail, implement A5/A6, see them pass, commit.
 
 ### Task 3: Passport, platform and hooks
 
@@ -280,24 +280,24 @@ function parseRide(raw: string | null): Ride | null;
 function parsePassport(raw: string | null): Passport;
 ```
 
-- [ ] Tests: `parseRide` returns `null` for garbage, wrong `v` and finished rides, and round-trips a live one; stamps keep their first date; progress per line counts interchanges on both lines.
-- [ ] Implement, pass, commit.
+- [x] Tests: `parseRide` returns `null` for garbage, wrong `v` and finished rides, and round-trips a live one; stamps keep their first date; progress per line counts interchanges on both lines.
+- [x] Implement, pass, commit.
 
 ### Task 4: Screens and map
 
-**Files:** Create `src/app/{TripPanel,RidePanel,StationPicker,PassportDialog}.tsx`; modify `src/App.tsx`, `src/app/MetroMap.tsx`, `src/index.css`
+**Files:** Create `src/app/{TripPanel,RidePanel,StationPicker,PassportPanel}.tsx`; modify `src/App.tsx`, `src/app/MetroMap.tsx`, `src/index.css`
 
-- [ ] `MetroMap` gains `route` (edges and stations to keep lit), `position` (station pair and fraction) and `stamped`; everything off the route fades to 0.12.
-- [ ] Trip in the URL as `#bengaluru/<from>/<to>`; unknown ids are ignored.
-- [ ] Panels as sketched in the spec; dark mode through CSS variables, including the map's fixed colours.
-- [ ] Look at 390 px and 1440 px, light and dark, with a simulated ride. Commit.
+- [x] `MetroMap` gains `route` (edges and stations to keep lit), `position` (station pair and fraction) and `stamped`; everything off the route fades to 0.12.
+- [x] Trip in the URL as `#bengaluru/<from>/<to>`; unknown ids are ignored.
+- [x] Panels as sketched in the spec; dark mode through CSS variables, including the map's fixed colours.
+- [x] Look at 390 px and 1440 px, light and dark, with a simulated ride. Commit.
 
 ### Task 5: Offline and docs
 
 **Files:** Modify `vite.config.ts`, `index.html`, `src/main.tsx`, `README.md`; create icons in `public/`
 
-- [ ] Self-host the font; add the manifest and service worker (A8).
-- [ ] Load the built site, go offline, reload, plan a trip. Commit, push, open the pull request.
+- [x] Self-host the font; add the manifest and service worker (A8).
+- [x] Load the built site, go offline, reload, plan a trip. Commit, push, open the pull request.
 
 ## App pull request
 
