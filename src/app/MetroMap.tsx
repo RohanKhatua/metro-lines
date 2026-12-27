@@ -1,9 +1,12 @@
 import { memo, useMemo } from 'react';
-import { type Pt, dist, leftNormal, sub } from '../schematic/geometry.ts';
+import { type Pt, dist, leftNormal, lerp, sub } from '../schematic/geometry.ts';
+import type { LinePath } from '../schematic/graph.ts';
 import type { SchematicLayout } from '../schematic/index.ts';
 import type { Label } from '../schematic/labels.ts';
 import { type Frame, frame } from '../schematic/routing.ts';
 import { LINE_HEIGHT, routeInput, sizes } from './screen.ts';
+import type { Passport } from '../trip/passport.ts';
+import type { Trip } from '../trip/route.ts';
 import type { City } from '../types.ts';
 
 
@@ -17,6 +20,12 @@ type Props = {
   k: number;
   line: string | null;
   station: string | null;
+  /** A planned trip: the rest of the map fades. */
+  trip?: Trip | null;
+  /** Where the ride is along `trip` (3.4: 40% from stop 3 to 4). */
+  at?: number | null;
+  /** Stations to fill in, while the passport is open. */
+  stamped?: Passport | null;
   onLine: (id: string | null) => void;
   onStation: (id: string | null) => void;
 };
@@ -56,7 +65,18 @@ function chain(points: Pt[]): Pt[] {
   return out;
 }
 
-export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, line, station, onLine, onStation }: Props) {
+/** The point a fraction of the way along a polyline. */
+function pointAlong(pts: Pt[], f: number): Pt {
+  let left = pts.slice(1).reduce((t, p, i) => t + dist(pts[i], p), 0) * f;
+  for (let i = 1; i < pts.length; i++) {
+    const d = dist(pts[i - 1], pts[i]);
+    if (left <= d) return lerp(pts[i - 1], pts[i], d ? left / d : 0);
+    left -= d;
+  }
+  return pts[pts.length - 1];
+}
+
+export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, line, station, trip, at, stamped, onLine, onStation }: Props) {
   const g = layout.graph;
   const colour = useMemo(() => new Map(city.lines.map((l) => [l.id, l.colour])), [city]);
   const f: Frame = useMemo(
@@ -83,6 +103,26 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
   const labelOpacity = Math.max(0, Math.min(1, (t - 0.7) / 0.3));
   const gridOpacity = Math.max(0, t - 0.5) * 0.9;
   const dim = (lines: Iterable<string>) => (line && ![...lines].includes(line) ? 0.12 : 1);
+  // The trip is drawn again over the faded map, as paths of its own.
+  const legs = useMemo(
+    () => trip?.legs.map((l) => ({ line: l.line, nodes: trip.stops.slice(l.from, l.to + 1).map((s) => indexOf.get(s.id)!) })) ?? [],
+    [trip, indexOf],
+  );
+  const onTrip = useMemo(() => new Set(legs.flatMap((l) => l.nodes)), [legs]);
+  const ends = useMemo(() => new Set(legs.flatMap((l) => [l.nodes[0], l.nodes[l.nodes.length - 1]])), [legs]);
+  const drawPaths = (paths: LinePath[]) => {
+    const input = routeInput(layout, k);
+    return frame({ ...input, g: { ...g, paths } }, t).lines;
+  };
+  const tripLines = legs.length ? drawPaths(legs) : [];
+  const fade = (i: number, lines: Iterable<string>) => (trip ? (onTrip.has(i) ? 1 : 0.12) : dim(lines));
+  let here: Pt | null = null;
+  if (trip && at != null) {
+    const i = Math.min(Math.floor(at), trip.stops.length - 2);
+    const leg = legs[trip.legs.findIndex((l) => i < l.to)];
+    const first = trip.legs[legs.indexOf(leg)].from;
+    here = pointAlong(drawPaths([{ line: leg.line, nodes: leg.nodes.slice(i - first, i - first + 2) }])[0].points, at - i);
+  }
 
   return (
     <g>
@@ -96,8 +136,8 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
         const light = luminance(c) > 0.55;
         const d = pathD(pl.points);
         return (
-          <g key={i} opacity={dim([pl.line])} style={{ transition: 'opacity 200ms' }}>
-            <path d={d} fill="none" stroke={light ? '#a8a8a8' : '#fff'} strokeWidth={LINE_WIDTH + (light ? 1.4 : 2.5)} strokeLinejoin="round" strokeLinecap="round" />
+          <g key={i} opacity={trip ? 0.12 : dim([pl.line])} style={{ transition: 'opacity 200ms' }}>
+            <path d={d} fill="none" stroke={light ? 'var(--casing-light)' : 'var(--paper)'} strokeWidth={LINE_WIDTH + (light ? 1.4 : 2.5)} strokeLinejoin="round" strokeLinecap="round" />
             <path d={d} fill="none" stroke={c} strokeWidth={LINE_WIDTH} strokeLinejoin="round" strokeLinecap="round" />
             <path
               d={d}
@@ -114,13 +154,27 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
         );
       })}
 
+      {tripLines.map((pl, i) => (
+        <path
+          key={i}
+          d={pathD(pl.points)}
+          fill="none"
+          stroke={colour.get(pl.line)}
+          strokeWidth={LINE_WIDTH + 1.5}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          pointerEvents="none"
+        />
+      ))}
+
       {/* Stations */}
       {g.nodes.map((n, i) => {
         const stops = f.stops[i];
         const lines = [...stops.keys()];
         const lab = labelOf.get(n.id);
         const selected = station === n.id;
-        const op = dim(lines);
+        const op = fade(i, lines);
+        const isStamped = stamped && n.id in stamped;
         const select = (e: React.MouseEvent) => {
           e.stopPropagation();
           onStation(selected ? null : n.id);
@@ -134,12 +188,12 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
             <g key={n.id} opacity={op} onClick={select} className="station">
               {ordered.length > 1 && (
                 <>
-                  <path d={d} stroke="#000" strokeWidth={RING * 2 + RING * 0.85} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  <path d={d} stroke="#fff" strokeWidth={RING * 2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  <path d={d} stroke="var(--ink)" strokeWidth={RING * 2 + RING * 0.85} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  <path d={d} stroke="var(--paper)" strokeWidth={RING * 2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
                 </>
               )}
               {/* One ring where lines cross; a pill across a bundle of parallel lines. */}
-              {ordered.length === 1 && <circle cx={ordered[0].x} cy={ordered[0].y} r={RING} fill="#fff" stroke="#000" strokeWidth={RING * 0.42} />}
+              {ordered.length === 1 && <circle cx={ordered[0].x} cy={ordered[0].y} r={RING} fill={isStamped ? 'var(--accent)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth={RING * 0.42} />}
               {selected && <circle cx={f.nodes[i].x} cy={f.nodes[i].y} r={RING + 9} className="pulse" />}
             </g>
           );
@@ -165,6 +219,7 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
         return (
           <g key={n.id} opacity={op} onClick={select} className="station">
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={c} strokeWidth={terminus ? LINE_WIDTH * 0.9 : LINE_WIDTH * 0.75} />
+            {isStamped && <circle cx={p.x} cy={p.y} r={RING} fill={c} stroke="var(--ink)" strokeWidth={1.5} />}
             <circle cx={p.x} cy={p.y} r={10} fill="transparent" />
             {selected && <circle cx={p.x} cy={p.y} r={RING + 9} className="pulse" />}
           </g>
@@ -172,11 +227,12 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
       })}
 
       {/* Labels follow their station during the morph and fade in near the schematic. */}
-      {(labelOpacity > 0 || station) &&
+      {(labelOpacity > 0 || station || trip) &&
         labels.map((lab) => {
           const i = indexOf.get(lab.id)!;
           const selected = station === lab.id;
-          if ((labelOpacity === 0 || lab.hidden) && !selected) return null;
+          const end = ends.has(i);
+          if ((labelOpacity === 0 || lab.hidden) && !selected && !end) return null;
           const dx = f.nodes[i].x;
           const dy = f.nodes[i].y;
           const lines = [...f.stops[i].keys()];
@@ -188,7 +244,7 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
               y={lab.y + dy}
               textAnchor={lab.anchor}
               className={`label${interchange ? ' interchange' : ''}${selected ? ' selected' : ''}`}
-              opacity={selected ? 1 : labelOpacity * dim(lines)}
+              opacity={selected || end ? 1 : labelOpacity * fade(i, lines)}
               onClick={(e) => {
                 e.stopPropagation();
                 onStation(selected ? null : lab.id);
@@ -202,6 +258,13 @@ export const MetroMap = memo(function MetroMap({ city, layout, labels, t, k, lin
             </text>
           );
         })}
+
+      {here && (
+        <g className="here" transform={`translate(${here.x} ${here.y})`}>
+          <circle r={9} fill="var(--paper)" />
+          <circle r={6} fill="var(--here)" />
+        </g>
+      )}
     </g>
   );
 });

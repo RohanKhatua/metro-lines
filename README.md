@@ -13,6 +13,9 @@ and topology kept), then draws it as a metro diagram.
 - A slider morphs between the geographic layout and the schematic one.
 - Search for a station to find it; click a line to pick it out.
 - Pan and zoom with a mouse, trackpad or touch.
+- In Bengaluru: plan a trip, follow the ride, get a nudge one stop early, and
+  collect a stamp for every station you ride through.
+- Works offline once opened, and follows the system's dark mode.
 
 Cities: Bengaluru (Namma Metro), Chennai, Copenhagen, Delhi, Kolkata, Lisbon,
 Mumbai, Singapore, Vienna and Washington.
@@ -68,6 +71,26 @@ tests. It runs in a Web Worker in the browser (well under a second for Delhi's
 
 The morph interpolates each station between its two positions and redraws the
 bundles at every frame.
+
+## The ride companion
+
+Trips are for Bengaluru only. The logic is in [`src/trip/`](src/trip), pure
+TypeScript with tests that replay whole rides:
+
+- [`route.ts`](src/trip/route.ts) finds the quickest trip with few changes.
+  Times are estimated from distance; there is no timetable or fare data.
+- [`tracker.ts`](src/trip/tracker.ts) follows the ride from location readings,
+  taps on "I'm at…" and, when there is no signal, the estimated times. It
+  ignores single stray readings and decides when to nudge.
+- [`src/platform/`](src/platform) is the only code that touches location, sound
+  and storage.
+
+Location is used only during a ride or to find the nearest station. It never
+leaves the device and coordinates are never saved. A browser can't follow you
+with the phone locked, so the page has to stay open during a ride.
+
+[Architecture and plan](docs/superpowers/plans/2026-12-27-ride-companion.md) ·
+[design](docs/superpowers/specs/2026-12-27-ride-companion-design.md)
 
 ## Data and licence
 

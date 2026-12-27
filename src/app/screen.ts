@@ -12,7 +12,7 @@ const SPACING = 7;
 const RING = 5;
 export const FONT_SIZE = 11.5;
 export const LINE_HEIGHT = 14;
-export const FONT = `500 ${FONT_SIZE}px "Mona Sans", system-ui, sans-serif`;
+export const FONT = `500 ${FONT_SIZE}px "Mona Sans Variable", system-ui, sans-serif`;
 /** From this zoom (px per map unit) up, every label shows even if it collides. */
 const SHOW_ALL_FROM = 1.4;
 
@@ -66,8 +66,9 @@ function spread(i: number): number {
 /**
  * Labels for the schematic at zoom k. Positions are relative to the station
  * (screen px), so they can be drawn at any nearby zoom while panning or pinching.
+ * Stations in `first` get the best places.
  */
-export function computeLabels(layout: SchematicLayout, k: number, measure: Measure): Label[] {
+export function computeLabels(layout: SchematicLayout, k: number, measure: Measure, first?: ReadonlySet<string>): Label[] {
   const g = layout.graph;
   const f = frame(routeInput(layout, k), 1);
   const sz = sizes(k, layout.cell);
@@ -94,10 +95,10 @@ export function computeLabels(layout: SchematicLayout, k: number, measure: Measu
         name: n.name,
         at: f.nodes[i],
         radius: Math.max(reach + sz.ring + 2, lines > 1 ? sz.ring + 3 : sz.line / 2 + sz.tick),
-        priority: (lines > 1 ? 100 : 0) + (terminus ? 90 : 0) + g.adj[i].length + rank[i] * 5,
+        priority: (first?.has(n.id) ? 1000 : 0) + (lines > 1 ? 100 : 0) + (terminus ? 90 : 0) + g.adj[i].length + rank[i] * 5,
         // Junctions, crossings and termini. A stop on shared track (two lines, one
         // way through) ranks high but can still give way when space is short.
-        essential: g.adj[i].length !== 2,
+        essential: g.adj[i].length !== 2 || !!first?.has(n.id),
         neighbours: [...neighbours[i]],
       };
     }),
