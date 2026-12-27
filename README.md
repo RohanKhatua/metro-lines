@@ -141,7 +141,7 @@ The same code in [Capacitor](https://capacitorjs.com), in [`ios/`](ios) and
 [`android/`](android). [`native.ts`](src/platform/native.ts) follows the ride
 with the phone locked and books each nudge with the phone, so it is shown even
 if the app is paused. The app keeps its own passport, separate from the
-website's.
+website's. Android leaves it out of backups; an iPhone backup includes it.
 
 `bun run app` builds the site and copies it into both projects. Run it after
 every change, and before opening either project for the first time. It needs
