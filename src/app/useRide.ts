@@ -85,10 +85,11 @@ export function useRide(): RideControls {
   }, [active, apply]);
 
   const start = useCallback(
-    (trip: Trip) => {
+    async (trip: Trip) => {
       setAlert(null);
       setLocation('searching');
-      void platform.prepareNudges().then(setNudgesAllowed);
+      // Finish this before the ride asks for location: Android drops a second permission request made during the first.
+      setNudgesAllowed(await platform.prepareNudges().catch(() => false));
       setNow(Date.now());
       put(startRide(trip, Date.now()));
     },

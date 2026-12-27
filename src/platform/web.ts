@@ -73,10 +73,10 @@ export const web: Platform = {
       );
     }),
   async prepareNudges() {
-    // Browsers only allow sound that a tap has unlocked.
+    // Browsers only allow sound that a tap has unlocked. Don't wait for it: resume() may never settle.
     try {
       audio ??= new AudioContext();
-      await audio.resume();
+      void audio.resume();
     } catch {
       audio = null;
     }
