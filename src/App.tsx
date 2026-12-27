@@ -1,14 +1,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CITY_IDS, CITY_NAMES } from './app/cities.ts';
 import { MetroMap } from './app/MetroMap.tsx';
+import { PassportPanel } from './app/PassportPanel.tsx';
+import { RidePanel } from './app/RidePanel.tsx';
 import { FONT, FONT_SIZE, computeLabels, labelZoom } from './app/screen.ts';
+import { matchStations } from './app/search.ts';
+import { type Ends, TripPanel } from './app/TripPanel.tsx';
 import { usePanZoom } from './app/usePanZoom.ts';
 import { useLayout } from './app/useLayout.ts';
+import { usePassport } from './app/usePassport.ts';
+import { useRide } from './app/useRide.ts';
+import { platform } from './platform/index.ts';
 import { type Measure, approxMeasure } from './schematic/labels.ts';
+import { nearestStation, planTrip } from './trip/route.ts';
+import { reached } from './trip/tracker.ts';
 
-function cityFromHash(): string {
-  const h = location.hash.replace(/^#\/?/, '').toLowerCase();
-  return CITY_IDS.includes(h) ? h : 'bengaluru';
+/** Trips are planned in this city only. */
+const TRIP_CITY = 'bengaluru';
+
+/** `#city`, or `#bengaluru/from/to` for a trip. */
+function readHash(): { city: string; ends: Ends } {
+  const [h, from, to] = location.hash.replace(/^#\/?/, '').toLowerCase().split('/');
+  const city = CITY_IDS.includes(h) ? h : TRIP_CITY;
+  return { city, ends: { from: from || null, to: to || null } };
 }
 
 function canvasMeasure(): Measure {
@@ -25,19 +39,19 @@ function canvasMeasure(): Measure {
 /** Space the floating panels take, so "fit" keeps the map clear of them. */
 function insets() {
   return matchMedia('(max-width: 720px)').matches
-    ? { top: 64, right: 12, bottom: 190, left: 12 }
+    ? { top: 64, right: 12, bottom: (document.querySelector<HTMLElement>('.panel')?.offsetHeight ?? 166) + 24, left: 12 }
     : { top: 20, right: 70, bottom: 20, left: 360 };
 }
 
-function fold(s: string) {
-  return s
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+/** Room for the station names at both ends of a trip as well. */
+function tripInsets() {
+  const i = insets();
+  return { ...i, top: i.top + 20, left: i.left + 30, right: i.right + 30 };
 }
 
 export default function App() {
-  const [cityId, setCityId] = useState(cityFromHash);
+  const [cityId, setCityId] = useState(() => readHash().city);
+  const [ends, setEnds] = useState<Ends>(() => readHash().ends);
   const state = useLayout(cityId);
   const [t, setTState] = useState(0);
   const tRef = useRef(0);
@@ -51,13 +65,20 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
+  const [passportOpen, setPassportOpen] = useState(false);
+  const controls = useRide();
+  const { ride } = controls;
+  const { passport, add: addStamps } = usePassport();
   const { ref, view, fit, zoomBy } = usePanZoom<HTMLDivElement>();
   const anim = useRef<number>(0);
 
   useEffect(() => {
     const onHash = () => {
       cancelAnimationFrame(anim.current);
-      setCityId(cityFromHash());
+      const h = readHash();
+      setCityId(h.city);
+      setEnds(h.ends);
+      setPassportOpen(false);
       setLine(null);
       setStation(null);
       setQuery('');
@@ -103,11 +124,6 @@ export default function App() {
   // Labels are placed per zoom step (√2 apart), so pinching and panning
   // don't re-place them on every frame.
   const zoomStep = labelZoom(view.k);
-  const labels = useMemo(
-    () => (layout ? computeLabels(layout, zoomStep, fontsReady ? canvasMeasure() : approxMeasure(FONT_SIZE)) : []),
-    [layout, fontsReady, zoomStep],
-  );
-
   const stations = useMemo(() => {
     if (!layout || !city) return [];
     const linesAt = layout.graph.nodes.map(() => new Set<string>());
@@ -115,14 +131,7 @@ export default function App() {
     return layout.graph.nodes.map((n, i) => ({ id: n.id, name: n.name, index: i, lines: [...linesAt[i]] }));
   }, [layout, city]);
 
-  const results = useMemo(() => {
-    const q = fold(query.trim());
-    if (!q) return [];
-    return stations
-      .filter((s) => fold(s.name).includes(q))
-      .sort((a, b) => Number(!fold(a.name).startsWith(q)) - Number(!fold(b.name).startsWith(q)) || a.name.localeCompare(b.name))
-      .slice(0, 8);
-  }, [query, stations]);
+  const results = useMemo(() => matchStations(stations, query).slice(0, 8), [query, stations]);
 
   const lineById = useMemo(() => new Map(city?.lines.map((l) => [l.id, l]) ?? []), [city]);
 
@@ -140,6 +149,60 @@ export default function App() {
     [layout, t, fit],
   );
 
+  // Trips. Ids from a shared link may be unknown; those count as not chosen.
+  const tripCity = city?.id === TRIP_CITY ? city : null;
+  const known = useMemo<Ends>(() => {
+    const ok = (id: string | null) => (tripCity?.stations.some((s) => s.id === id) ? id : null);
+    return { from: ok(ends.from), to: ok(ends.to) };
+  }, [tripCity, ends]);
+  const planned = useMemo(() => (tripCity && known.from && known.to ? planTrip(tripCity, known.from, known.to) : null), [tripCity, known]);
+  const trip = tripCity ? (ride?.trip ?? planned) : null;
+
+  const labels = useMemo(() => {
+    if (!layout) return [];
+    const ends = new Set(trip?.legs.flatMap((l) => [trip.stops[l.from].id, trip.stops[l.to].id]));
+    return computeLabels(layout, zoomStep, fontsReady ? canvasMeasure() : approxMeasure(FONT_SIZE), ends);
+  }, [layout, fontsReady, zoomStep, trip]);
+
+  const chooseEnds = useCallback((e: Ends) => {
+    setEnds(e);
+    setStation(null);
+    setLine(null);
+    history.replaceState(null, '', `#${TRIP_CITY}${e.from && e.to ? `/${e.from}/${e.to}` : ''}`);
+  }, []);
+
+  const replan = async () => {
+    const to = ride?.trip.to ?? null;
+    try {
+      const here = await platform.locateOnce();
+      if (tripCity) chooseEnds({ from: nearestStation(tripCity, here.lat, here.lon).id, to });
+    } catch {
+      chooseEnds({ from: null, to });
+    }
+    controls.close();
+  };
+
+  // Stamp stations as the ride is known to pass them.
+  const stops = ride ? reached(ride).length : 0;
+  useEffect(() => {
+    if (ride && stops) addStamps(reached(ride));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another stop is reached
+  }, [stops, ride?.trip, addStamps]);
+
+  // Show the whole trip when it changes.
+  const tripKey = trip ? `${trip.from}/${trip.to}` : '';
+  useEffect(() => {
+    if (!layout || !trip) return;
+    const at = trip.stops.map((s) => layout.schematic[layout.graph.nodes.findIndex((n) => n.id === s.id)]);
+    const xs = at.map((p) => p.x);
+    const ys = at.map((p) => p.y);
+    const [x, y] = [Math.min(...xs) - 80, Math.min(...ys) - 80];
+    // After the first fit and once the panel has its new height.
+    const id = setTimeout(() => fit(x, y, Math.max(...xs) + 80 - x, Math.max(...ys) + 80 - y, { animate: true, maxK: 2.2, inset: tripInsets() }), 60);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the trip's ends
+  }, [layout, tripKey, fit]);
+
   const selected = station ? stations.find((s) => s.id === station) : undefined;
   const selectedLine = line ? lineById.get(line) : undefined;
   const fetched = city ? new Date(city.osmBase).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '';
@@ -152,7 +215,7 @@ export default function App() {
             <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
               <path d="M4 25h8l15-15" fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M6 6l20 20" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="16" cy="16" r="4.5" fill="#fff" stroke="var(--ink)" strokeWidth="2.6" />
+              <circle cx="16" cy="16" r="4.5" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2.6" />
             </svg>
           </a>
           <div>
@@ -188,7 +251,7 @@ export default function App() {
                 height={layout.cell * view.k}
                 patternUnits="userSpaceOnUse"
               >
-                <circle cx={0} cy={0} r={1.3} fill="#d9d9d9" />
+                <circle cx={0} cy={0} r={1.3} fill="var(--dots)" />
               </pattern>
             </defs>
             {/* Only the pan is a transform; MetroMap scales the geometry itself so strokes and text keep their pixel size. */}
@@ -201,6 +264,9 @@ export default function App() {
                 k={view.k}
                 line={line}
                 station={station}
+                trip={trip}
+                at={tripCity && (ride?.status === 'riding' || ride?.status === 'arrived') ? ride.at : null}
+                stamped={passportOpen ? passport : null}
                 onLine={setLine}
                 onStation={focusStation}
               />
@@ -269,8 +335,29 @@ export default function App() {
           )}
         </div>
 
+        {controls.alert && (
+          <div className="alert" role="alert" data-no-pan onClick={(e) => e.stopPropagation()}>
+            <div>
+              <b>{controls.alert.title}</b>
+              <p>{controls.alert.body}</p>
+            </div>
+            <button className="x" onClick={controls.dismiss} aria-label="Dismiss">
+              ×
+            </button>
+          </div>
+        )}
+
         <section className="panel" data-no-pan onClick={(e) => e.stopPropagation()}>
-          {selected ? (
+          {ride && !tripCity ? (
+            <a className="back" href={`#${TRIP_CITY}`}>
+              Back to your ride
+            </a>
+          ) : null}
+          {tripCity && passportOpen ? (
+            <PassportPanel city={tripCity} passport={passport} onClose={() => setPassportOpen(false)} />
+          ) : tripCity && ride ? (
+            <RidePanel city={tripCity} controls={controls} onReplan={() => void replan()} />
+          ) : selected ? (
             <div className="card">
               <div className="card-head">
                 <h2>{selected.name}</h2>
@@ -288,6 +375,16 @@ export default function App() {
                   </li>
                 ))}
               </ul>
+              {tripCity && (
+                <div className="actions">
+                  <button className="quiet" onClick={() => chooseEnds({ from: selected.id, to: known.to === selected.id ? null : known.to })}>
+                    From here
+                  </button>
+                  <button className="quiet" onClick={() => chooseEnds({ from: known.from === selected.id ? null : known.from, to: selected.id })}>
+                    To here
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             city && (
@@ -296,11 +393,16 @@ export default function App() {
                   <h2>
                     {city.network} <span className="muted">{city.city}</span>
                   </h2>
+                  {tripCity && (
+                    <button className="link" onClick={() => setPassportOpen(true)}>
+                      Passport
+                    </button>
+                  )}
                   <button className="legend-toggle" onClick={() => setLegendOpen((o) => !o)} aria-expanded={legendOpen}>
                     {city.lines.length} lines
                   </button>
                 </div>
-                <ul className={`legend${legendOpen ? ' open' : ''}`}>
+                <ul className={`legend${legendOpen ? ' open' : ''}`} hidden={!!planned}>
                   {city.lines.map((l) => (
                     <li key={l.id}>
                       <button onClick={() => setLine(line === l.id ? null : l.id)} className={line === l.id ? 'on' : ''}>
@@ -310,6 +412,7 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
+                {tripCity && <TripPanel city={tripCity} ends={known} trip={planned} onEnds={chooseEnds} onStart={controls.start} />}
                 {selectedLine && <p className="hint">Showing {selectedLine.name}. Tap the map to clear.</p>}
               </div>
             )
@@ -338,7 +441,7 @@ export default function App() {
               }}
             />
           </div>
-          {layout && (
+          {layout && !trip && (
             <p className="stats">
               {layout.graph.nodes.length} stations · {layout.graph.edges.length} links · {layout.stats.bends} bends
               {ready && !ready.cached ? ` · laid out in ${(layout.stats.ms / 1000).toFixed(1)} s` : ''}

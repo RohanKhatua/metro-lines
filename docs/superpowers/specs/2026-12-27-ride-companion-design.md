@@ -134,8 +134,8 @@ Rohan's decision: one codebase, with a Capacitor app. The rest are my calls.
   about Capacitor.
 - New screens are their own components, not more code in `App.tsx`.
 - The map's fixed colours become variables so dark mode reaches them.
-- Website offline: a service worker keeps the app and Bengaluru, plus other
-  cities once opened. The font is served from the site instead of Google.
+- Website offline: a service worker keeps the app and all ten cities (under
+  100 KB together). The font is served from the site instead of Google.
 - App: the built site is inside it, so it needs no connection. Capacitor 9,
   `@capacitor-community/background-geolocation` 2,
   `@capacitor/local-notifications`. App id `dev.rohankhatua.metro`.
